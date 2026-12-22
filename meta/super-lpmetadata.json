@@ -1,0 +1,48 @@
+{
+ "version": "10.0",
+ "metadata_max": 65536,
+ "slots": 2,
+ "block": 4096,
+ "parts": [
+  {
+   "name": "product",
+   "attr": 1,
+   "extents": [
+    {
+     "sectors": 158536,
+     "type": 0,
+     "start": 2048
+    }
+   ]
+  },
+  {
+   "name": "vendor",
+   "attr": 1,
+   "extents": [
+    {
+     "sectors": 405816,
+     "type": 0,
+     "start": 161792
+    }
+   ]
+  },
+  {
+   "name": "system",
+   "attr": 1,
+   "extents": [
+    {
+     "sectors": 2553672,
+     "type": 0,
+     "start": 569344
+    }
+   ]
+  }
+ ],
+ "block_devices": [
+  {
+   "first_logical_sector": 2048,
+   "size": 2147483648,
+   "name": "super"
+  }
+ ]
+}

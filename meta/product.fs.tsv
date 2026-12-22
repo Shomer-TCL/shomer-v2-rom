@@ -1,0 +1,137 @@
+# path	mode(octal)	uid	gid	size	selinux	capability
+/JRD_custres	40755	0	0		u:object_r:system_file:s0	-
+/JRD_custres/app	40755	0	0		u:object_r:system_file:s0	-
+/JRD_custres/app/removeable	40755	0	0		u:object_r:system_file:s0	-
+/JRD_custres/app/unremoveable	40755	0	0		u:object_r:system_file:s0	-
+/app	40755	0	0		u:object_r:system_file:s0	-
+/app/ModuleMetadata	40755	0	0		u:object_r:system_file:s0	-
+/app/ModuleMetadata/ModuleMetadata.apk	100644	0	0	8615	u:object_r:system_file:s0	-
+/app/QuickSearchBox	40755	0	0		u:object_r:system_file:s0	-
+/app/QuickSearchBox/QuickSearchBox.apk	100644	0	0	680656	u:object_r:system_file:s0	-
+/app/QuickSearchBox/oat	40755	0	0		u:object_r:system_file:s0	-
+/app/QuickSearchBox/oat/arm	40755	0	0		u:object_r:system_file:s0	-
+/app/QuickSearchBox/oat/arm/QuickSearchBox.odex	100644	0	0	25252	u:object_r:system_file:s0	-
+/app/QuickSearchBox/oat/arm/QuickSearchBox.vdex	100644	0	0	4474	u:object_r:system_file:s0	-
+/app/webview	40755	0	0		u:object_r:system_file:s0	-
+/app/webview/oat	40755	0	0		u:object_r:system_file:s0	-
+/app/webview/oat/arm	40755	0	0		u:object_r:system_file:s0	-
+/app/webview/oat/arm/webview.odex	100644	0	0	117540	u:object_r:system_file:s0	-
+/app/webview/oat/arm/webview.vdex	100644	0	0	29328	u:object_r:system_file:s0	-
+/app/webview/webview.apk	100644	0	0	60600686	u:object_r:system_file:s0	-
+/bin	40751	0	2000		u:object_r:system_file:s0	-
+/bin/dmabuf_dump	100755	0	2000	32104	u:object_r:system_file:s0	-
+/build.prop	100600	0	0	2122	u:object_r:system_file:s0	-
+/etc	40755	0	0		u:object_r:system_file:s0	-
+/etc/NOTICE.xml.gz	100644	0	0	4378	u:object_r:system_file:s0	-
+/etc/apns-conf.xml	100644	0	0	1308607	u:object_r:system_file:s0	-
+/etc/cdma_call_conf.xml	100644	0	0	1392	u:object_r:system_file:s0	-
+/etc/fs_config_dirs	100444	0	0	0	u:object_r:system_file:s0	-
+/etc/fs_config_files	100444	0	0	0	u:object_r:system_file:s0	-
+/etc/group	100644	0	0	0	u:object_r:system_group_file:s0	-
+/etc/passwd	100644	0	0	0	u:object_r:system_passwd_file:s0	-
+/etc/permissions	40755	0	0		u:object_r:system_file:s0	-
+/etc/permissions/com.android.dialer.xml	100644	0	0	1517	u:object_r:system_file:s0	-
+/etc/permissions/com.android.settings.intelligence.xml	100644	0	0	1083	u:object_r:system_file:s0	-
+/etc/permissions/privapp-permissions-tcl-auto-product.xml	100644	0	0	104	u:object_r:system_file:s0	-
+/etc/permissions/product-permissions-mediatek.xml	100644	0	0	1148	u:object_r:system_file:s0	-
+/etc/plmn-list.conf	100644	0	0	52473	u:object_r:system_file:s0	-
+/etc/selinux	40755	0	0		u:object_r:system_file:s0	-
+/etc/selinux/product_sepolicy_and_mapping.sha256	100644	0	0	65	u:object_r:system_file:s0	-
+/etc/sysconfig	40755	0	0		u:object_r:system_file:s0	-
+/etc/sysconfig/preinstalled-packages-platform-handheld-product.xml	100644	0	0	997	u:object_r:system_file:s0	-
+/lost+found	40700	1000	1000		u:object_r:system_file:s0	-
+/media	40755	0	0		u:object_r:system_file:s0	-
+/media/audio	40755	0	0		u:object_r:system_file:s0	-
+/media/audio/alarms	40755	0	0		u:object_r:system_file:s0	-
+/media/audio/alarms/Ahead.ogg	100644	0	0	1157727	u:object_r:system_file:s0	-
+/media/audio/alarms/Dew.ogg	100644	0	0	158620	u:object_r:system_file:s0	-
+/media/audio/alarms/Illuminate.ogg	100644	0	0	105827	u:object_r:system_file:s0	-
+/media/audio/alarms/RollingAwake.ogg	100644	0	0	342662	u:object_r:system_file:s0	-
+/media/audio/alarms/Snoozer.ogg	100644	0	0	166049	u:object_r:system_file:s0	-
+/media/audio/alarms/Sojourn.ogg	100644	0	0	338535	u:object_r:system_file:s0	-
+/media/audio/alarms/Wonder.ogg	100644	0	0	274971	u:object_r:system_file:s0	-
+/media/audio/alarms/Xylo.ogg	100644	0	0	146628	u:object_r:system_file:s0	-
+/media/audio/cb_ring	40755	0	0		u:object_r:system_file:s0	-
+/media/audio/cb_ring/alert_buzzer.wav	100644	0	0	32044	u:object_r:system_file:s0	-
+/media/audio/notifications	40755	0	0		u:object_r:system_file:s0	-
+/media/audio/notifications/Arcade.ogg	100644	0	0	10504	u:object_r:system_file:s0	-
+/media/audio/notifications/Bells.ogg	100644	0	0	42161	u:object_r:system_file:s0	-
+/media/audio/notifications/Code.ogg	100644	0	0	27257	u:object_r:system_file:s0	-
+/media/audio/notifications/Complete.ogg	100644	0	0	23132	u:object_r:system_file:s0	-
+/media/audio/notifications/Echoed.ogg	100644	0	0	18250	u:object_r:system_file:s0	-
+/media/audio/notifications/Gemi.ogg	100644	0	0	23066	u:object_r:system_file:s0	-
+/media/audio/notifications/Guitar.ogg	100644	0	0	24414	u:object_r:system_file:s0	-
+/media/audio/notifications/Microtri.ogg	100644	0	0	10303	u:object_r:system_file:s0	-
+/media/audio/notifications/Paint.ogg	100644	0	0	31177	u:object_r:system_file:s0	-
+/media/audio/notifications/Pop.ogg	100644	0	0	92578	u:object_r:system_file:s0	-
+/media/audio/notifications/Popup.ogg	100644	0	0	14409	u:object_r:system_file:s0	-
+/media/audio/notifications/Success.ogg	100644	0	0	22844	u:object_r:system_file:s0	-
+/media/audio/notifications/Wrinkle.ogg	100644	0	0	35234	u:object_r:system_file:s0	-
+/media/audio/ringtones	40755	0	0		u:object_r:system_file:s0	-
+/media/audio/ringtones/Bloom.ogg	100644	0	0	270599	u:object_r:system_file:s0	-
+/media/audio/ringtones/Blove.ogg	100644	0	0	1208523	u:object_r:system_file:s0	-
+/media/audio/ringtones/Chocolate.ogg	100644	0	0	242727	u:object_r:system_file:s0	-
+/media/audio/ringtones/Crown.ogg	100644	0	0	385470	u:object_r:system_file:s0	-
+/media/audio/ringtones/Dots.ogg	100644	0	0	198339	u:object_r:system_file:s0	-
+/media/audio/ringtones/Flow.ogg	100644	0	0	563785	u:object_r:system_file:s0	-
+/media/audio/ringtones/Fountain.ogg	100644	0	0	273793	u:object_r:system_file:s0	-
+/media/audio/ringtones/Fresh.ogg	100644	0	0	1160418	u:object_r:system_file:s0	-
+/media/audio/ringtones/Incoming.ogg	100644	0	0	308478	u:object_r:system_file:s0	-
+/media/audio/ringtones/Primary.ogg	100644	0	0	122274	u:object_r:system_file:s0	-
+/media/audio/ringtones/Rounded.ogg	100644	0	0	505139	u:object_r:system_file:s0	-
+/media/audio/ringtones/Silvery.ogg	100644	0	0	501775	u:object_r:system_file:s0	-
+/media/audio/ringtones/Staircase.ogg	100644	0	0	186366	u:object_r:system_file:s0	-
+/media/audio/ringtones/Thought.ogg	100644	0	0	373737	u:object_r:system_file:s0	-
+/media/audio/ringtones/Vaca.ogg	100644	0	0	181797	u:object_r:system_file:s0	-
+/media/audio/switch_on_off	40755	0	0		u:object_r:system_file:s0	-
+/media/audio/switch_on_off/Jumping_off_default.mp3	100644	0	0	140940	u:object_r:system_file:s0	-
+/media/audio/switch_on_off/Jumping_on_default.mp3	100644	0	0	155587	u:object_r:system_file:s0	-
+/media/audio/ui	40755	0	0		u:object_r:system_file:s0	-
+/media/audio/ui/Camera_Focus3.mp3	100644	0	0	20726	u:object_r:system_file:s0	-
+/media/audio/ui/Camera_QR_Scan.ogg	100644	0	0	10215	u:object_r:system_file:s0	-
+/media/audio/ui/Camera_Sound.mp3	100644	0	0	12288	u:object_r:system_file:s0	-
+/media/audio/ui/ChargingStarted.ogg	100644	0	0	33370	u:object_r:system_file:s0	-
+/media/audio/ui/Effect_Tick.ogg	100644	0	0	5569	u:object_r:system_file:s0	-
+/media/audio/ui/Email_Sent.ogg	100644	0	0	14416	u:object_r:system_file:s0	-
+/media/audio/ui/KeypressDelete.ogg	100644	0	0	4890	u:object_r:system_file:s0	-
+/media/audio/ui/KeypressReturn.ogg	100644	0	0	5240	u:object_r:system_file:s0	-
+/media/audio/ui/KeypressSpacebar.ogg	100644	0	0	4316	u:object_r:system_file:s0	-
+/media/audio/ui/KeypressStandard.ogg	100644	0	0	5127	u:object_r:system_file:s0	-
+/media/audio/ui/Lock.ogg	100644	0	0	24625	u:object_r:system_file:s0	-
+/media/audio/ui/LowBattery.ogg	100644	0	0	6585	u:object_r:system_file:s0	-
+/media/audio/ui/Message_Sent.ogg	100644	0	0	9089	u:object_r:system_file:s0	-
+/media/audio/ui/Shutter1.mp3	100644	0	0	5472	u:object_r:system_file:s0	-
+/media/audio/ui/Tap.ogg	100644	0	0	5569	u:object_r:system_file:s0	-
+/media/audio/ui/Unlock.ogg	100644	0	0	28999	u:object_r:system_file:s0	-
+/media/audio/ui/VideoRecord.ogg	100644	0	0	8428	u:object_r:system_file:s0	-
+/media/audio/ui/VideoStop.ogg	100644	0	0	10954	u:object_r:system_file:s0	-
+/media/audio/ui/Wifi_Disconnected.ogg	100644	0	0	15601	u:object_r:system_file:s0	-
+/media/audio/ui/Wifi_New_Wifi_Available.ogg	100644	0	0	28170	u:object_r:system_file:s0	-
+/media/audio/ui/Wifi_Transfer_App_new_user_connected.ogg	100644	0	0	29311	u:object_r:system_file:s0	-
+/media/audio/ui/WirelessChargingStarted.ogg	100644	0	0	10164	u:object_r:system_file:s0	-
+/media/audio/ui/burst_shoot.ogg	100644	0	0	16943	u:object_r:system_file:s0	-
+/media/audio/ui/camera_click.ogg	100644	0	0	10771	u:object_r:system_file:s0	-
+/media/audio/ui/camera_focus.ogg	100644	0	0	7277	u:object_r:system_file:s0	-
+/media/audio/ui/tap.mp3	100644	0	0	7860	u:object_r:system_file:s0	-
+/media/bootanimation.zip	100644	0	0	391438	u:object_r:system_file:s0	-
+/media/bootaudio.mp3	100644	0	0	59394	u:object_r:system_file:s0	-
+/media/shutaudio.mp3	100644	0	0	56050	u:object_r:system_file:s0	-
+/media/shutdownanimation.zip	100644	0	0	391438	u:object_r:system_file:s0	-
+/overlay	40755	0	0		u:object_r:vendor_overlay_file:s0	-
+/overlay/ChromeCustomizations-overlay.apk	100644	0	0	12638	u:object_r:vendor_overlay_file:s0	-
+/overlay/JoySystemUI-overlay.apk	100644	0	0	8542	u:object_r:vendor_overlay_file:s0	-
+/overlay/Launcher3-overlay.apk	100644	0	0	2065275	u:object_r:vendor_overlay_file:s0	-
+/overlay/MtkSettingsProvider-overlay.apk	100644	0	0	8542	u:object_r:vendor_overlay_file:s0	-
+/overlay/MtkTelephonyProvider-overlay.apk	100644	0	0	8542	u:object_r:vendor_overlay_file:s0	-
+/overlay/PartnerBookmarksProvider-overlay.apk	100644	0	0	20830	u:object_r:vendor_overlay_file:s0	-
+/overlay/ServiceWifiResources-overlay.apk	100644	0	0	12638	u:object_r:vendor_overlay_file:s0	-
+/overlay/TctSettings-overlay.apk	100644	0	0	8542	u:object_r:vendor_overlay_file:s0	-
+/overlay/framework-res-overlay.apk	100644	0	0	90557	u:object_r:vendor_overlay_file:s0	-
+/priv-app	40755	0	0		u:object_r:system_file:s0	-
+/priv-app/SettingsIntelligence	40755	0	0		u:object_r:system_file:s0	-
+/priv-app/SettingsIntelligence/SettingsIntelligence.apk	100644	0	0	2841064	u:object_r:system_file:s0	-
+/priv-app/SettingsIntelligence/oat	40755	0	0		u:object_r:system_file:s0	-
+/priv-app/SettingsIntelligence/oat/arm	40755	0	0		u:object_r:system_file:s0	-
+/priv-app/SettingsIntelligence/oat/arm/SettingsIntelligence.odex	100644	0	0	45732	u:object_r:system_file:s0	-
+/priv-app/SettingsIntelligence/oat/arm/SettingsIntelligence.vdex	100644	0	0	21964	u:object_r:system_file:s0	-
+/remove_apk_file	100644	0	0	12	u:object_r:system_file:s0	-

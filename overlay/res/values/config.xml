@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="config_defaultDialer" translatable="false">com.shomer.phone</string>
+    <string name="config_defaultSms" translatable="false">com.shomer.messages</string>
+    <string name="config_defaultListenerAccessPackages" translatable="false">com.shomer.launcher</string>
+    <string name="config_defaultDndAccessPackages" translatable="false">com.android.camera2:com.shomer.launcher</string>
+</resources>

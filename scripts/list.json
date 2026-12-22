@@ -1,0 +1,1234 @@
+[
+ {
+  "n": "1",
+  "path": "/product/app/ModuleMetadata/ModuleMetadata.apk",
+  "pkg": "com.android.modulemetadata",
+  "name": "Module Metadata",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "2",
+  "path": "/product/app/QuickSearchBox/QuickSearchBox.apk",
+  "pkg": "com.android.quicksearchbox",
+  "name": "Search",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "3",
+  "path": "/product/app/webview/webview.apk",
+  "pkg": "com.android.webview",
+  "name": "Android System WebView",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "4",
+  "path": "/product/overlay/ChromeCustomizations-overlay.apk",
+  "pkg": "com.android.partnerbrowsercustomizations.example.tct_overlay_product__",
+  "name": "ChromeCustomizations-overlay",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "5",
+  "path": "/product/overlay/JoySystemUI-overlay.apk",
+  "pkg": "com.android.systemui.tct_overlay_product__",
+  "name": "JoySystemUI-overlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "6",
+  "path": "/product/overlay/Launcher3-overlay.apk",
+  "pkg": "com.android.launcher3.tct_overlay_product__",
+  "name": "Launcher3-overlay",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "7",
+  "path": "/product/overlay/MtkSettingsProvider-overlay.apk",
+  "pkg": "com.android.providers.settings.tct_overlay_product__",
+  "name": "MtkSettingsProvider-overlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "8",
+  "path": "/product/overlay/MtkTelephonyProvider-overlay.apk",
+  "pkg": "com.android.providers.telephony.tct_overlay_product__",
+  "name": "MtkTelephonyProvider-overlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "9",
+  "path": "/product/overlay/PartnerBookmarksProvider-overlay.apk",
+  "pkg": "com.android.providers.partnerbookmarks.tct_overlay_product__",
+  "name": "PartnerBookmarksProvider-overlay",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "10",
+  "path": "/product/overlay/ServiceWifiResources-overlay.apk",
+  "pkg": "com.android.wifi.resources.tct_overlay_product__",
+  "name": "ServiceWifiResources-overlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "11",
+  "path": "/product/overlay/TctSettings-overlay.apk",
+  "pkg": "com.android.settings.tct_overlay_product__",
+  "name": "TctSettings-overlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "12",
+  "path": "/product/overlay/framework-res-overlay.apk",
+  "pkg": "android.tct_overlay_product__",
+  "name": "framework-res-overlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "13",
+  "path": "/product/priv-app/SettingsIntelligence/SettingsIntelligence.apk",
+  "pkg": "com.android.settings.intelligence",
+  "name": "Settings Suggestions",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "14",
+  "path": "/vendor/app/GoogleNetworkStackResOverlay/GoogleNetworkStackResOverlay.apk",
+  "pkg": "com.google.android.networkstack.overlay",
+  "name": "GoogleNetworkStackResOverlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "15",
+  "path": "/vendor/app/GoogleTetheringResOverlay/GoogleTetheringResOverlay.apk",
+  "pkg": "com.google.android.networkstack.tethering.overlay",
+  "name": "TetheringResOverlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "16",
+  "path": "/vendor/app/InProcessTetheringResOverlay/InProcessTetheringResOverlay.apk",
+  "pkg": "com.android.networkstack.tethering.inprocess.overlay",
+  "name": "TetheringResOverlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "17",
+  "path": "/vendor/app/NetworkStackInProcessResOverlay/NetworkStackInProcessResOverlay.apk",
+  "pkg": "com.android.networkstack.inprocess.overlay",
+  "name": "NetworkStackInProcessResOverlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "18",
+  "path": "/vendor/app/NetworkStackResOverlay/NetworkStackResOverlay.apk",
+  "pkg": "com.android.networkstack.overlay",
+  "name": "NetworkStackResOverlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "19",
+  "path": "/vendor/app/TetheringResOverlay/TetheringResOverlay.apk",
+  "pkg": "com.android.networkstack.tethering.overlay",
+  "name": "TetheringResOverlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "20",
+  "path": "/vendor/overlay/TctCarrierConfig-Overlay.apk",
+  "pkg": "com.android.carrierconfig.rro_product",
+  "name": "TctCarrierConfig-Overlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "21",
+  "path": "/vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk",
+  "pkg": "com.mediatek.frameworkresoverlay",
+  "name": "FrameworkResOverlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "22",
+  "path": "/vendor/overlay/SystemUIResOverlay/SystemUIResOverlay.apk",
+  "pkg": "com.mediatek.systemuiresoverlay",
+  "name": "SystemUIResOverlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "23",
+  "path": "/vendor/overlay/WifiResOverlay/WifiResOverlay.apk",
+  "pkg": "com.android.wifi.resources.overlay",
+  "name": "WifiResOverlay",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "24",
+  "path": "/system/apex/com.android.extservices/priv-app/ExtServices/ExtServices.apk",
+  "pkg": "android.ext.services",
+  "name": "Android Services Library",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "25",
+  "path": "/system/apex/com.android.mediaprovider/priv-app/MediaProvider/MediaProvider.apk",
+  "pkg": "com.android.providers.media.module",
+  "name": "Media Storage",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "26",
+  "path": "/system/apex/com.android.permission/priv-app/PermissionController/PermissionController.apk",
+  "pkg": "com.android.permissioncontroller",
+  "name": "Permission controller",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "27",
+  "path": "/system/apex/com.android.tethering.inprocess/priv-app/InProcessTethering/InProcessTethering.apk",
+  "pkg": "com.android.networkstack.tethering.inprocess",
+  "name": "Tethering",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "28",
+  "path": "/system/apex/com.android.wifi/app/OsuLogin/OsuLogin.apk",
+  "pkg": "com.android.hotspot2.osulogin",
+  "name": "OsuLogin",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "29",
+  "path": "/system/apex/com.android.wifi/priv-app/ServiceWifiResources/ServiceWifiResources.apk",
+  "pkg": "com.android.wifi.resources",
+  "name": "System Wi-Fi Resources",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "30",
+  "path": "/system/framework/framework-res.apk",
+  "pkg": "android",
+  "name": "Android System",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "31",
+  "path": "/system/framework/mediatek-res.apk",
+  "pkg": "com.mediatek",
+  "name": "mediatek-res",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "32",
+  "path": "/system/app/AutoDialer/AutoDialer.apk",
+  "pkg": "com.mediatek.autodialer",
+  "name": "Auto Dialer",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "33",
+  "path": "/system/app/Calculator/Calculator.apk",
+  "pkg": "com.android.calculator2",
+  "name": "Calculator",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.calculator"
+ },
+ {
+  "n": "34",
+  "path": "/system/app/CalendarImporter/CalendarImporter.apk",
+  "pkg": "com.mediatek.calendarimporter",
+  "name": "VCalendar",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "35",
+  "path": "/system/app/CarrierDefaultApp/CarrierDefaultApp.apk",
+  "pkg": "com.android.carrierdefaultapp",
+  "name": "CarrierDefaultApp",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "36",
+  "path": "/system/app/CertInstaller/CertInstaller.apk",
+  "pkg": "com.android.certinstaller",
+  "name": "Certificate Installer",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "37",
+  "path": "/system/app/ChromeCustomizations/ChromeCustomizations.apk",
+  "pkg": "com.android.partnerbrowsercustomizations.example",
+  "name": "ChromeCustomizations",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "38",
+  "path": "/system/app/Chromium/Chromium.apk",
+  "pkg": "org.chromium.chrome",
+  "name": "Browser",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "39",
+  "path": "/system/app/CompanionDeviceManager/CompanionDeviceManager.apk",
+  "pkg": "com.android.companiondevicemanager",
+  "name": "Companion Device Manager",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "40",
+  "path": "/system/app/ExtShared/ExtShared.apk",
+  "pkg": "android.ext.shared",
+  "name": "Android Shared Library",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "41",
+  "path": "/system/app/FPCalendar/FPCalendar.apk",
+  "pkg": "com.android.calendar",
+  "name": "Calendar",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.calendar"
+ },
+ {
+  "n": "42",
+  "path": "/system/app/FPDeskClock/FPDeskClock.apk",
+  "pkg": "com.android.deskclock",
+  "name": "Clock",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.clock"
+ },
+ {
+  "n": "43",
+  "path": "/system/app/FileManager/FileManager.apk",
+  "pkg": "com.jrdcom.filemanager",
+  "name": "File manager",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.files"
+ },
+ {
+  "n": "44",
+  "path": "/system/app/FunctionSys/FunctionSys.apk",
+  "pkg": "com.tct.secretCode",
+  "name": "FunctionSys",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "45",
+  "path": "/system/app/Gba/Gba.apk",
+  "pkg": "com.mediatek.gba",
+  "name": "GBA Service",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "46",
+  "path": "/system/app/HTMLViewer/HTMLViewer.apk",
+  "pkg": "com.android.htmlviewer",
+  "name": "HTML Viewer",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "47",
+  "path": "/system/app/JrdGallery/JrdGallery.apk",
+  "pkg": "com.android.gallery3d",
+  "name": "Gallery",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.gallery"
+ },
+ {
+  "n": "48",
+  "path": "/system/app/KeyChain/KeyChain.apk",
+  "pkg": "com.android.keychain",
+  "name": "Key Chain",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "49",
+  "path": "/system/app/KikaIME_TF/KikaIME_TF.apk",
+  "pkg": "com.iqqijni.dvt912key",
+  "name": "12Key-Keyboard",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.keyboard"
+ },
+ {
+  "n": "50",
+  "path": "/system/app/LocationEM2/LocationEM2.apk",
+  "pkg": "com.mediatek.lbs.em2.ui",
+  "name": "LocationEM2",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "51",
+  "path": "/system/app/MMITest/MMITest.apk",
+  "pkg": "com.android.mmitest",
+  "name": "MMITest",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "52",
+  "path": "/system/app/MtkBluetooth/MtkBluetooth.apk",
+  "pkg": "com.android.bluetooth",
+  "name": "Bluetooth",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "53",
+  "path": "/system/app/NonFrameworkLbs/NonFrameworkLbs.apk",
+  "pkg": "com.mediatek.gnss.nonframeworklbs",
+  "name": "MTK Non-Framework LBS",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "54",
+  "path": "/system/app/Note/Note.apk",
+  "pkg": "com.android.note",
+  "name": "Note",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.notes"
+ },
+ {
+  "n": "55",
+  "path": "/system/app/OP07Browser/OP07Browser.apk",
+  "pkg": "com.mediatek.op07.browser",
+  "name": "OperatorPlugin",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "56",
+  "path": "/system/app/OP07Contacts/OP07Contacts.apk",
+  "pkg": "com.mediatek.contacts.plugin",
+  "name": "OP07Contacts",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "57",
+  "path": "/system/app/OP07Dialer/OP07Dialer.apk",
+  "pkg": "com.mediatek.op07.dialer",
+  "name": "OperatorPlugin",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "58",
+  "path": "/system/app/OP07TeleService/OP07TeleService.apk",
+  "pkg": "com.mediatek.op07.phone",
+  "name": "OperatorPlugin",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "59",
+  "path": "/system/app/OP07Telecomm/OP07Telecomm.apk",
+  "pkg": "com.mediatek.op07.telecom",
+  "name": "OperatorPlugin",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "60",
+  "path": "/system/app/OP07Wos/OP07Wos.apk",
+  "pkg": "com.mediatek.op07.wfo",
+  "name": "OP07Wos",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "61",
+  "path": "/system/app/OP08Contacts/OP08Contacts.apk",
+  "pkg": "com.mediatek.contacts.plugin",
+  "name": "OP08Contacts",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "62",
+  "path": "/system/app/OP08Dialer/OP08Dialer.apk",
+  "pkg": "com.mediatek.op08.dialer",
+  "name": "OperatorPlugin",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "63",
+  "path": "/system/app/OP08Ims/OP08Ims.apk",
+  "pkg": "com.mediatek.op08.ims",
+  "name": "OP08Ims",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "64",
+  "path": "/system/app/OP08TeleService/OP08TeleService.apk",
+  "pkg": "com.mediatek.op08.phone",
+  "name": "OperatorPlugin",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "65",
+  "path": "/system/app/OP08Telecom/OP08Telecom.apk",
+  "pkg": "com.mediatek.op08.telecom",
+  "name": "OperatorPlugin",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "66",
+  "path": "/system/app/OP08Wos/OP08Wos.apk",
+  "pkg": "com.mediatek.op08.wfo",
+  "name": "OP08Wos",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "67",
+  "path": "/system/app/OP12Contacts/OP12Contacts.apk",
+  "pkg": "com.mediatek.contacts.plugin",
+  "name": "OP12Contacts",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "68",
+  "path": "/system/app/OP12Dialer/OP12Dialer.apk",
+  "pkg": "com.mediatek.op12.dialer",
+  "name": "OperatorPlugin",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "69",
+  "path": "/system/app/OP12Ims/OP12Ims.apk",
+  "pkg": "com.mediatek.op12.ims",
+  "name": "OP12Ims",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "70",
+  "path": "/system/app/OP12TeleService/OP12TeleService.apk",
+  "pkg": "com.mediatek.op12.phone",
+  "name": "OperatorPlugin",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "71",
+  "path": "/system/app/OP12Telecomm/OP12Telecomm.apk",
+  "pkg": "com.mediatek.op12.telecom",
+  "name": "OperatorPlugin",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "72",
+  "path": "/system/app/OP20TeleService/OP20TeleService.apk",
+  "pkg": "com.mediatek.op20.phone",
+  "name": "OperatorPlugin",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "73",
+  "path": "/system/app/OneTimeInitializerGo/OneTimeInitializerGo.apk",
+  "pkg": "com.android.onetimeinitializer",
+  "name": "OneTimeInitializerGo",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "74",
+  "path": "/system/app/PacProcessor/PacProcessor.apk",
+  "pkg": "com.android.pacprocessor",
+  "name": "PacProcessor",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "75",
+  "path": "/system/app/PartnerBookmarksProvider/PartnerBookmarksProvider.apk",
+  "pkg": "com.android.providers.partnerbookmarks",
+  "name": "PartnerBookmarksProvider",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "76",
+  "path": "/system/app/PicoTts/PicoTts.apk",
+  "pkg": "com.svox.pico",
+  "name": "Pico TTS",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "77",
+  "path": "/system/app/PlatformCaptivePortalLogin/PlatformCaptivePortalLogin.apk",
+  "pkg": "com.android.captiveportallogin",
+  "name": "CaptivePortalLogin",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "78",
+  "path": "/system/app/SimAppDialog/SimAppDialog.apk",
+  "pkg": "com.android.simappdialog",
+  "name": "Sim App Dialog",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "79",
+  "path": "/system/app/TraceurGo/TraceurGo.apk",
+  "pkg": "com.android.traceur",
+  "name": "System Tracing",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "80",
+  "path": "/system/app/VZWAPNLib/VZWAPNLib.apk",
+  "pkg": "com.vzw.apnlib",
+  "name": "VZWAPNLib",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "81",
+  "path": "/system/app/serviceEntitlement/serviceEntitlement.apk",
+  "pkg": "com.tctApp.serviceEntitlement",
+  "name": "serviceEntitlement",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "82",
+  "path": "/system/priv-app/BackupRestoreConfirmation/BackupRestoreConfirmation.apk",
+  "pkg": "com.android.backupconfirm",
+  "name": "BackupRestoreConfirmation",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "83",
+  "path": "/system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk",
+  "pkg": "com.android.providers.blockednumber",
+  "name": "Blocked Numbers Storage",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "84",
+  "path": "/system/priv-app/CallLogBackup/CallLogBackup.apk",
+  "pkg": "com.android.calllogbackup",
+  "name": "Call Log Backup/Restore",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "85",
+  "path": "/system/priv-app/CallRecorderService/CallRecorderService.apk",
+  "pkg": "com.mediatek.callrecorder",
+  "name": "Call Recorder",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "86",
+  "path": "/system/priv-app/CarrierExpress/CarrierExpress.apk",
+  "pkg": "com.mediatek.carrierexpress",
+  "name": "CarrierExpress",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "87",
+  "path": "/system/priv-app/CarrierLoginEngine/CarrierLoginEngine.apk",
+  "pkg": "com.verizon.loginengine.unbranded",
+  "name": "Carrier Login Engine",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "88",
+  "path": "/system/priv-app/CellBroadcastServiceModulePlatform/CellBroadcastServiceModulePlatform.apk",
+  "pkg": "com.android.cellbroadcastservice",
+  "name": "Cell Broadcast Service",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "89",
+  "path": "/system/priv-app/DownloadProvider/DownloadProvider.apk",
+  "pkg": "com.android.providers.downloads",
+  "name": "Download Manager",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "90",
+  "path": "/system/priv-app/DownloadProviderUi/DownloadProviderUi.apk",
+  "pkg": "com.android.providers.downloads.ui",
+  "name": "Downloads",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "91",
+  "path": "/system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk",
+  "pkg": "com.android.dynsystem",
+  "name": "Dynamic System Updates",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "92",
+  "path": "/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk",
+  "pkg": "com.android.externalstorage",
+  "name": "External Storage",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "93",
+  "path": "/system/priv-app/FPCalendarProvider/FPCalendarProvider.apk",
+  "pkg": "com.android.providers.calendar",
+  "name": "Calendar Storage",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "94",
+  "path": "/system/priv-app/FPContacts/FPContacts.apk",
+  "pkg": "com.android.contacts",
+  "name": "Contacts",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.contacts"
+ },
+ {
+  "n": "95",
+  "path": "/system/priv-app/FPContactsProvider/FPContactsProvider.apk",
+  "pkg": "com.android.providers.contacts",
+  "name": "Contacts Storage",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "96",
+  "path": "/system/priv-app/FPEmail/FPEmail.apk",
+  "pkg": "com.android.email",
+  "name": "Email",
+  "verdict": "SAFE TO REMOVE",
+  "rep": "com.shomer.email"
+ },
+ {
+  "n": "97",
+  "path": "/system/priv-app/FPEmergencyInfo/FPEmergencyInfo.apk",
+  "pkg": "com.android.emergency",
+  "name": "In Case of Emergency",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "98",
+  "path": "/system/priv-app/FPMessaging/FPMessaging.apk",
+  "pkg": "com.android.mms",
+  "name": "Messages",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.messages"
+ },
+ {
+  "n": "99",
+  "path": "/system/priv-app/FPWea/FPWea.apk",
+  "pkg": "com.android.cellbroadcastreceiver",
+  "name": "Wireless emergency alerts",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "100",
+  "path": "/system/priv-app/FusedLocation/FusedLocation.apk",
+  "pkg": "com.android.location.fused",
+  "name": "Fused Location",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "101",
+  "path": "/system/priv-app/GDPR/GDPR.apk",
+  "pkg": "com.tct.gdpr",
+  "name": "GDPR",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "102",
+  "path": "/system/priv-app/GcsDialer/GcsDialer.apk",
+  "pkg": "com.android.dialer",
+  "name": "Phone",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.phone"
+ },
+ {
+  "n": "103",
+  "path": "/system/priv-app/GcsOtaProvisioning/GcsOtaProvisioning.apk",
+  "pkg": "com.android.otaprovisioningclient",
+  "name": "OTA Access Point Configuration",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "104",
+  "path": "/system/priv-app/ImsService/ImsService.apk",
+  "pkg": "com.mediatek.ims",
+  "name": "ImsService",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "105",
+  "path": "/system/priv-app/InProcessNetworkStack/InProcessNetworkStack.apk",
+  "pkg": "com.android.networkstack.inprocess",
+  "name": "Network manager",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "106",
+  "path": "/system/priv-app/InputDevices/InputDevices.apk",
+  "pkg": "com.android.inputdevices",
+  "name": "Input Devices",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "107",
+  "path": "/system/priv-app/JoySystemUI/JoySystemUI.apk",
+  "pkg": "com.android.systemui",
+  "name": "System UI",
+  "verdict": "REPLACE WITH",
+  "rep": "JoySystemUI-shomer 0.1.0 (joy-system-ui v0.1.0, same package com.android.systemui)"
+ },
+ {
+  "n": "108",
+  "path": "/system/priv-app/JrdFota/JrdFota.apk",
+  "pkg": "com.tcl.fota.system",
+  "name": "Software Update",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "109",
+  "path": "/system/priv-app/LPPeService/LPPeService.apk",
+  "pkg": "com.mediatek.location.lppe.main",
+  "name": "LPPe Service",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "110",
+  "path": "/system/priv-app/Launcher3/Launcher3.apk",
+  "pkg": "com.android.launcher3",
+  "name": "Launcher3",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.launcher"
+ },
+ {
+  "n": "111",
+  "path": "/system/priv-app/LocalTransport/LocalTransport.apk",
+  "pkg": "com.android.localtransport",
+  "name": "LocalTransport",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "112",
+  "path": "/system/priv-app/ManagedProvisioning/ManagedProvisioning.apk",
+  "pkg": "com.android.managedprovisioning",
+  "name": "Work Setup",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "113",
+  "path": "/system/priv-app/MtkCapCtrl/MtkCapCtrl.apk",
+  "pkg": "com.mediatek.capctrl.service",
+  "name": "RilCap",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "114",
+  "path": "/system/priv-app/MtkMmsService/MtkMmsService.apk",
+  "pkg": "com.android.mms.service",
+  "name": "MmsService",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "115",
+  "path": "/system/priv-app/MtkSettingsProvider/MtkSettingsProvider.apk",
+  "pkg": "com.android.providers.settings",
+  "name": "Settings Storage",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "116",
+  "path": "/system/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk",
+  "pkg": "com.mediatek.telephony",
+  "name": "Telephony Assist",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "117",
+  "path": "/system/priv-app/MtkTelephonyProvider/MtkTelephonyProvider.apk",
+  "pkg": "com.android.providers.telephony",
+  "name": "Phone and Messaging Storage",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "118",
+  "path": "/system/priv-app/MtpService/MtpService.apk",
+  "pkg": "com.android.mtp",
+  "name": "MTP Host",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "119",
+  "path": "/system/priv-app/ONS/ONS.apk",
+  "pkg": "com.android.ons",
+  "name": "ONS",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "120",
+  "path": "/system/priv-app/OP12ImsPco/OP12ImsPco.apk",
+  "pkg": "com.mediatek.ims.pco",
+  "name": "Verizon activation",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "121",
+  "path": "/system/priv-app/PackageInstaller/PackageInstaller.apk",
+  "pkg": "com.android.packageinstaller",
+  "name": "Package installer",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "122",
+  "path": "/system/priv-app/PlatformNetworkPermissionConfig/PlatformNetworkPermissionConfig.apk",
+  "pkg": "com.android.networkstack.permissionconfig",
+  "name": "PlatformNetworkPermissionConfig",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "123",
+  "path": "/system/priv-app/ProxyHandler/ProxyHandler.apk",
+  "pkg": "com.android.proxyhandler",
+  "name": "ProxyHandler",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "124",
+  "path": "/system/priv-app/Readout/Readout.apk",
+  "pkg": "com.android.readout",
+  "name": "Readout",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "125",
+  "path": "/system/priv-app/SetupWizard/SetupWizard.apk",
+  "pkg": "com.hoperun.setupwizard",
+  "name": "SetupWizard",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "126",
+  "path": "/system/priv-app/SharedStorageBackup/SharedStorageBackup.apk",
+  "pkg": "com.android.sharedstoragebackup",
+  "name": "SharedStorageBackup",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "127",
+  "path": "/system/priv-app/Shell/Shell.apk",
+  "pkg": "com.android.shell",
+  "name": "Shell",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "128",
+  "path": "/system/priv-app/StatementService/StatementService.apk",
+  "pkg": "com.android.statementservice",
+  "name": "Intent Filter Verification Service",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "129",
+  "path": "/system/priv-app/TclMusic/TclMusic.apk",
+  "pkg": "com.android.music",
+  "name": "Music",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.music"
+ },
+ {
+  "n": "130",
+  "path": "/system/priv-app/TctCamera/TctCamera.apk",
+  "pkg": "com.tcl.camera",
+  "name": "Camera",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.camera"
+ },
+ {
+  "n": "131",
+  "path": "/system/priv-app/TctGcsPhone/TctGcsPhone.apk",
+  "pkg": "com.tct.phone",
+  "name": "Phone Services",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "132",
+  "path": "/system/priv-app/TctGcsTeleService/TctGcsTeleService.apk",
+  "pkg": "com.android.phone",
+  "name": "Phone Services",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "133",
+  "path": "/system/priv-app/TctGcsTelecom/TctGcsTelecom.apk",
+  "pkg": "com.android.server.telecom",
+  "name": "Call Management",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "134",
+  "path": "/system/priv-app/TctOMADMStack/TctOMADMStack.apk",
+  "pkg": "com.tct.cs.omadm",
+  "name": "Software Update",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "135",
+  "path": "/system/priv-app/TctRSUDaemon/TctRSUDaemon.apk",
+  "pkg": "com.tct.rsudaemon",
+  "name": "TctRSUDaemon",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "136",
+  "path": "/system/priv-app/TctSarReducer/TctSarReducer.apk",
+  "pkg": "com.tct.reducesar",
+  "name": "TctSarReducer",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "137",
+  "path": "/system/priv-app/TctSettings/TctSettings.apk",
+  "pkg": "com.android.settings",
+  "name": "Settings",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "138",
+  "path": "/system/priv-app/TctSoundRecorder/TctSoundRecorder.apk",
+  "pkg": "com.android.soundrecorder",
+  "name": "Recorder",
+  "verdict": "REPLACE WITH",
+  "rep": "com.shomer.recorder"
+ },
+ {
+  "n": "139",
+  "path": "/system/priv-app/TctWFCManager/TctWFCManager.apk",
+  "pkg": "com.tct.gcs.wfcmanager",
+  "name": "Wi-Fi Calling",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "140",
+  "path": "/system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk",
+  "pkg": "com.android.providers.userdictionary",
+  "name": "User Dictionary",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "141",
+  "path": "/system/priv-app/VZWAPNService/VZWAPNService.apk",
+  "pkg": "com.vzw.apnservice",
+  "name": "VZWAPN",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "142",
+  "path": "/system/priv-app/VpnDialogs/VpnDialogs.apk",
+  "pkg": "com.android.vpndialogs",
+  "name": "VpnDialogs",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "143",
+  "path": "/system/system_ext/app/MtkGallery2/galleryfeature/Gallery2Drm/Gallery2Drm.apk",
+  "pkg": "com.mediatek.galleryfeature.drm",
+  "name": "Gallery2Drm",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "144",
+  "path": "/system/system_ext/app/MtkGallery2/galleryfeature/Gallery2Gif/Gallery2Gif.apk",
+  "pkg": "com.mediatek.gallerygif",
+  "name": "Gallery2Gif",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "145",
+  "path": "/system/system_ext/app/MtkGallery2/galleryfeature/Gallery2Pq/Gallery2Pq.apk",
+  "pkg": "com.mediatek.galleryfeature.picturequality",
+  "name": "Gallery2Pq",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "146",
+  "path": "/system/system_ext/app/MtkGallery2/galleryfeature/Gallery2PqTool/Gallery2PqTool.apk",
+  "pkg": "com.mediatek.galleryfeature.pq",
+  "name": "PQTool",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "147",
+  "path": "/system/system_ext/app/MtkGallery2/galleryfeature/Gallery2Root/Gallery2Root.apk",
+  "pkg": "com.mediatek.galleryroots",
+  "name": "Gallery2Root",
+  "verdict": "SAFE TO REMOVE",
+  "rep": null
+ },
+ {
+  "n": "148",
+  "path": "/system/system_ext/app/OP07SystemUI/OP07SystemUI.apk",
+  "pkg": "com.mediatek.op07.systemui",
+  "name": "OperatorPlugin",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "149",
+  "path": "/system/system_ext/app/OP08SystemUI/OP08SystemUI.apk",
+  "pkg": "com.mediatek.op08.systemui",
+  "name": "OperatorPlugin",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "150",
+  "path": "/system/system_ext/app/OP20SystemUI/OP20SystemUI.apk",
+  "pkg": "com.mediatek.op20.systemui",
+  "name": "OP20SystemUI",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "151",
+  "path": "/system/system_ext/priv-app/DuraSpeed/DuraSpeed.apk",
+  "pkg": "com.mediatek.duraspeed",
+  "name": "DuraSpeed",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "152",
+  "path": "/system/system_ext/priv-app/MtkCarrierConfig/MtkCarrierConfig.apk",
+  "pkg": "com.android.carrierconfig",
+  "name": "MtkCarrierConfig",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "153",
+  "path": "/system/system_ext/priv-app/MtkSimProcessor/MtkSimProcessor.apk",
+  "pkg": "com.mediatek.simprocessor",
+  "name": "SimProcessor",
+  "verdict": "KEEP",
+  "rep": null
+ },
+ {
+  "n": "154",
+  "path": "/system/system_ext/priv-app/StorageManager/StorageManager.apk",
+  "pkg": "com.android.storagemanager",
+  "name": "Storage Manager",
+  "verdict": "KEEP",
+  "rep": null
+ }
+]

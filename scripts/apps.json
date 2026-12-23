@@ -84,10 +84,10 @@
   {
    "pkg": "com.shomer.keyboard",
    "repo": "Shomer-TCL/TT9-dictate",
-   "tag": "v0.1.1",
-   "asset": "shomer-keyboard-0.1.1.apk",
-   "size": 30320681,
-   "sha256": "05b5dcbcb33ff553b0cb731b1eb643c8ef8bba9eba590c15c21d83b9cd041091",
+   "tag": "v0.1.2",
+   "asset": "shomer-keyboard-0.1.2.apk",
+   "size": 30329095,
+   "sha256": "0b96b0fca420648ade17e0683ab42fd0ebbf16aa6f58d1f7c863178b2cc30c4b",
    "replaces": "/system/app/KikaIME_TF/KikaIME_TF.apk"
   },
   {
@@ -147,10 +147,10 @@
   {
    "pkg": "com.shomer.settings",
    "repo": "Shomer-TCL/shomer-settings",
-   "tag": "v0.1.1",
-   "asset": "shomer-settings-0.1.1.apk",
-   "size": 333179,
-   "sha256": "520bca1cd9e39e7a7c13f1ce661f046aed1277f11247f1e6cf7837f0921a047e",
+   "tag": "v0.1.2",
+   "asset": "shomer-settings-0.1.2.apk",
+   "size": 337275,
+   "sha256": "e94e59d913277b60273e67a4c5add6cb32d9c6fcf4c0c116e91f3a53d2f6d884",
    "install": "/system/priv-app/ShomerSettings/ShomerSettings.apk"
   },
   {

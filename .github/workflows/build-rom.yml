@@ -97,7 +97,7 @@ jobs:
       - name: Unpack stock super and mount system, vendor, product
         run: sudo -E env "PATH=$PATH" META="$W/meta" python3 src/scripts/build.py extract
 
-      - name: Remove, replace and add apps; permissions; boot animation; mac_permissions; otacerts
+      - name: Remove, replace and add apps; permissions; boot and power-off animation; mac_permissions; otacerts
         run: sudo -E env "PATH=$PATH" APKS="$W/apks" SMALL="$W/small" BOOTANIM="$W/bootanimation.zip" python3 src/scripts/build.py edit
 
       - name: Re-sign every APK with the production key
@@ -114,7 +114,7 @@ jobs:
       - name: Check (apksigner verify, signers, no TCL certs)
         run: sudo -E env "PATH=$PATH" python3 src/scripts/build.py check
 
-      - name: Check the image (apps, versions, launcher entries, MenuBar fix, labels, keymap, in-call service, grants)
+      - name: Check the image (apps, versions, launcher entries, MenuBar fix, labels, power-off animation, keymap, in-call service, grants)
         run: sudo -E env "PATH=$PATH" python3 src/scripts/check_image.py
 
       - name: e2fsck, zerofree, write images back, vbmeta, compress and split

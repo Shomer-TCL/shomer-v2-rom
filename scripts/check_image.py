@@ -14,6 +14,8 @@ Checks:
   menubar      the dex of every Shomer app with an activity has "removeMenuBar" and "android.widget.MenuBar"
                (the TCL bottom-bar fix)
   labels       app names shown in the launcher
+  power-off    shutdownanimation.zip is the Shomer one, plays before the screen goes dark, keeps the stock owner, mode and
+               SELinux label, and no other shutdownanimation.zip in the image would be played instead
   keymap       matrix-keypad.kl differs from stock in exactly the build.py KEYMAP lines
   messaging key  exactly one MAIN + APP_EMAIL activity in the image, in Shomer Messages (others only if in DISABLE)
   telecom      the phone app's in-call service is the class stock Telecom binds (incall_default_class)
@@ -304,6 +306,22 @@ def main():
         if not p or not os.path.isfile(B.host(p)): add('FAIL', 'label %s' % pkg, 'app missing'); continue
         got = badging(B.host(p))[2]
         add('PASS' if got == want else 'FAIL', 'label %s' % pkg, '"%s"' % got + ('' if got == want else ' (want "%s")' % want))
+
+    # power-off animation
+    errs = []; hp = B.host(B.SHUTANIM_PATH)
+    if not os.path.isfile(hp): errs.append('missing ' + B.SHUTANIM_PATH)
+    else:
+        desc, secs, errs = B.shutanim_check(open(hp, 'rb').read())
+        if not B.DRY:
+            s = os.stat(hp)
+            if (s.st_uid, s.st_gid, s.st_mode & 0o7777) != (0, 0, 0o644): errs.append('owner or mode is not 0:0 0644')
+            if B.getlabel(hp) != B.LABEL: errs.append('SELinux label is %s' % B.getlabel(hp))
+    for part in ('system', 'product', 'vendor'):
+        for d, _, fs in os.walk(B.R[part]):
+            for f in fs:
+                p = os.path.join(d, f)
+                if f == 'shutdownanimation.zip' and p != hp: errs.append('another one: ' + (B.android(p) or p))
+    add('FAIL' if errs else 'PASS', 'power-off animation', '; '.join(errs) or '%s, %s, %.2f s' % (B.SHUTANIM_PATH, desc, secs))
 
     # keymap
     errs = []

@@ -3,7 +3,7 @@
 
 Phases (run in order by .github/workflows/build-rom.yml, as root):
   extract  super.gz -> raw super -> system/vendor/product images, loop-mounted read-write
-  edit     remove / replace / add apps, permissions, overlay, boot animation, mac_permissions, otacerts
+  edit     remove / replace / add apps, permissions, overlay, boot and power-off animation, mac_permissions, otacerts
   sign     re-sign every APK with the production key (except the two Verizon APKs) and verify
   pack     unmount, e2fsck, write the images back into super, vbmeta, super.gz parts, SHA256SUMS, BUILD.md
 
@@ -41,6 +41,14 @@ LABEL = 'u:object_r:system_file:s0'
 SETUP_PATH = '/system/priv-app/ShomerSetup/ShomerSetup.apk'
 OVERLAY_PATH = '/product/overlay/ShomerDefaults-overlay.apk'
 BOOTANIM_PATH = '/product/media/bootanimation.zip'
+# Power-off (and restart) animation: MtkShutdownThread starts bootanimation again with sys.powerctl set, and
+# libbootanimation then plays the first of /product/media/<persist.sys.defaultanimation>/shutdownanimation.zip (no such
+# folder in stock), this file, /oem/media, /system/media. Stock is Tracfone's. No sound: stock has none in the zip either.
+SHUTANIM_PATH = '/product/media/shutdownanimation.zip'
+SHUTANIM_SRC = os.path.join(HERE, '..', 'media', 'shutdownanimation.zip')  # made by make_shutdownanim.py
+SHUTANIM_SHA = '40b9a304f121631bea464973f6b905b8376c3e4b82940280b6f6beb180734231'
+SHUTANIM_STOCK_SHA = 'ea94283174c46e85c8ac35fd994cbb0fd27779c601223ea63c698bb27e9d449b'
+SHUTANIM_MAX_S = 3.4  # the screen goes dark 4 s after power off is chosen (getScreenTurnOffTime), less start-up time
 OTACERTS = '/system/etc/security/otacerts.zip'
 PLAT_MAC = '/system/etc/selinux/plat_mac_permissions.xml'
 VENDOR_MAC = '/vendor/etc/selinux/vendor_mac_permissions.xml'
@@ -180,6 +188,35 @@ def newfile(p, data, label=None, mode=0o644):
     if DRY: return
     with open(hp, 'wb') as f: f.write(data)
     os.chown(hp, 0, 0); os.chmod(hp, mode); setlabel(hp, label)
+
+# ---------------------------------------------------------------- power-off animation
+def shutanim_check(data):
+    """Power-off animation zip -> (first line of desc.txt, seconds, errors)."""
+    errs, desc, secs = [], '', 0.0
+    if hashlib.sha256(data).hexdigest() != SHUTANIM_SHA: errs.append('SHA-256 is not the expected one')
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            infos = z.infolist(); names = [i.filename for i in infos]
+            if names[0] != 'desc.txt': errs.append('desc.txt is not the first entry')
+            if any(i.compress_type != zipfile.ZIP_STORED for i in infos): errs.append('not stored (no compression allowed)')
+            if any(not n.endswith('.png') for n in names[1:]): errs.append('something other than PNG frames in it')
+            lines = z.read('desc.txt').decode().strip().split('\n'); desc = lines[0].strip()
+            w, h, fps = map(int, desc.split())
+            if (w, h) != (240, 320): errs.append('desc.txt size %dx%d' % (w, h))
+            parts = [l.split() for l in lines[1:]]
+            if len(parts) < 2 or any(p[0] != 'p' or p[2] != '0' for p in parts) or [p[1] for p in parts] != ['1'] * (len(parts) - 1) + ['0']:
+                errs.append('desc.txt parts must each play once, the last one until the phone is off')
+            for p in parts:
+                fr = [n for n in names if n.startswith(p[3] + '/')]
+                if not fr: errs.append('no frames in ' + p[3])
+                if p[1] == '1': secs += len(fr) / fps
+            for n in names[1:]:
+                b = z.read(n)
+                if b[:8] != b'\x89PNG\r\n\x1a\n' or struct.unpack('>II', b[16:24]) != (w, h): errs.append(n + ' is not a %dx%d PNG' % (w, h))
+            if secs > SHUTANIM_MAX_S: errs.append('plays %.2f s, the screen is off by then (at most %.1f)' % (secs, SHUTANIM_MAX_S))
+    except Exception as e:
+        errs.append('unreadable: %r' % e)
+    return desc, secs, errs
 
 # ---------------------------------------------------------------- apk info
 maxsdk_skipped = {}  # package -> permissions left out because of maxSdkVersion < MIN_SDK
@@ -416,6 +453,14 @@ def phase_edit():
     overwrite(BOOTANIM_PATH, ba)
     st['bootanim'] = {'bytes': len(ba), 'sha256': hashlib.sha256(ba).hexdigest(), 'desc': desc}
 
+    # 5a. power-off animation (same path, owner, mode, label as stock)
+    if sha256_file(host(SHUTANIM_PATH)) != SHUTANIM_STOCK_SHA: die(SHUTANIM_PATH + ' is not the stock file')
+    sa = open(SHUTANIM_SRC, 'rb').read()
+    sdesc, secs, errs = shutanim_check(sa)
+    if errs: die('shutdownanimation.zip: ' + '; '.join(errs))
+    overwrite(SHUTANIM_PATH, sa)
+    st['shutanim'] = {'bytes': len(sa), 'sha256': hashlib.sha256(sa).hexdigest(), 'desc': sdesc, 'seconds': secs}
+
     # 5b. keypad layout (KEYMAP lines only); the stock copy is kept in W for check_image.py
     for o in KEYLAYOUT_OVERRIDES:
         if os.path.lexists(host(o)): die(o + ' exists and would be used instead of ' + KEYLAYOUT)
@@ -502,7 +547,7 @@ def phase_edit():
     st['removed'] = [x['path'] for x in lst if x['verdict'] == 'SAFE TO REMOVE']
     st['replaced'] = {a['replaces']: a['pkg'] for a in apps if 'replaces' in a}
     if not DRY: save_state(st)
-    else: print(json.dumps({k: st[k] for k in ('privapp', 'defperm', 'appops', 'seinfo', 'bootanim', 'keymap', 'vendor_props', 'maxsdk_skipped')}, indent=1))
+    else: print(json.dumps({k: st[k] for k in ('privapp', 'defperm', 'appops', 'seinfo', 'bootanim', 'shutanim', 'keymap', 'vendor_props', 'maxsdk_skipped')}, indent=1))
 
 def phase_sign():
     st = load_state()
@@ -668,6 +713,9 @@ def phase_docs():
         if v['libs']: a('  - native libraries of `%s` in `%s/lib/arm/` (%d files)' % (k, os.path.dirname(v['path']), len(v['libs'])))
     ba = st['bootanim']
     a('- Boot animation `%s` replaced with the approved one (release `bootanim`, %d bytes, SHA-256 `%s`, desc.txt `%s`).' % (BOOTANIM_PATH, ba['bytes'], ba['sha256'], ba['desc']))
+    if 'shutanim' in st:
+        sa = st['shutanim']
+        a('- Power-off animation `%s` (Tracfone\'s in stock) replaced with the Shomer one (`media/shutdownanimation.zip`, %d bytes, SHA-256 `%s`, desc.txt `%s`, %.2f s, no sound).' % (SHUTANIM_PATH, sa['bytes'], sa['sha256'], sa['desc'], sa['seconds']))
     a('- `%s` now holds the production certificate instead of TCL\'s.' % OTACERTS)
     if 'keymap' in st:
         a('- Keypad layout `%s`: %s; every other line is as in stock.' % (KEYLAYOUT, '; '.join(

@@ -21,19 +21,19 @@
   {
    "pkg": "com.shomer.calculator",
    "repo": "Shomer-TCL/DumberKit-Calculator",
-   "tag": "v0.1.1",
-   "asset": "shomer-calculator-0.1.1.apk",
-   "size": 3278122,
-   "sha256": "a263524ef2558077d165676e84480fbc68e2c348f567311bd082e8db6aff86ac",
+   "tag": "v0.1.2",
+   "asset": "shomer-calculator-0.1.2.apk",
+   "size": 3257362,
+   "sha256": "abbd23834a450b8ac1a61107ed4c5dd81a216d16c4e144b5115bb4d999b17e3c",
    "replaces": "/system/app/Calculator/Calculator.apk"
   },
   {
    "pkg": "com.shomer.calendar",
    "repo": "Shomer-TCL/Yiddish-Calendar-for-TCL",
-   "tag": "v0.1.1",
-   "asset": "yiddish-calendar-0.1.1.apk",
-   "size": 1554244,
-   "sha256": "d2ee7800c8dabbd7b7330c10298cd4fe37d6aad30f4721ad5d3759a4fc26f1df",
+   "tag": "v0.1.3",
+   "asset": "shomer-calendar-0.1.3.apk",
+   "size": 1595204,
+   "sha256": "a69bdff625e7a015746fc0ead63549c014e6800492ba3a0727562bdcd5a9858e",
    "replaces": "/system/app/FPCalendar/FPCalendar.apk"
   },
   {
@@ -57,10 +57,10 @@
   {
    "pkg": "com.shomer.contacts",
    "repo": "Shomer-TCL/DumberKit-Contacts",
-   "tag": "v0.1.1",
-   "asset": "shomer-contacts-0.1.1.apk",
+   "tag": "v0.1.2",
+   "asset": "shomer-contacts-0.1.2.apk",
    "size": 4715217,
-   "sha256": "392e2b0ec219e7dc337a336850aea08fb3b98732572787f40d10bff81f23417c",
+   "sha256": "2dbc2acc05bc0bc2b61c45c3e85e14a181bd0fa7a1e187bcbd0420af468289de",
    "replaces": "/system/priv-app/FPContacts/FPContacts.apk"
   },
   {
@@ -93,19 +93,19 @@
   {
    "pkg": "com.shomer.launcher",
    "repo": "Shomer-TCL/shomer-launcher",
-   "tag": "v0.1.2",
-   "asset": "shomer-launcher-0.1.2.apk",
-   "size": 291749,
-   "sha256": "1d6404c73194c6d31c81de836cc240ce71f7c8ce830e2474078c2e7e28ab9cfe",
+   "tag": "v0.1.4",
+   "asset": "shomer-home-0.1.4.apk",
+   "size": 295845,
+   "sha256": "e09fc2041bdcfd60629f2a5a4baa1b90dbaadeb2309b797160bee3d2c212c11c",
    "replaces": "/system/priv-app/Launcher3/Launcher3.apk"
   },
   {
    "pkg": "com.shomer.messages",
    "repo": "Shomer-TCL/flip-messages",
-   "tag": "v0.1.1",
-   "asset": "shomer-messages-0.1.1.apk",
+   "tag": "v0.1.2",
+   "asset": "shomer-messages-0.1.2.apk",
    "size": 8071666,
-   "sha256": "82add8f513fc238c8538caa97284813bf4abbec399237b29460015f171d889bf",
+   "sha256": "39928dea818468d7fcd21daca7c34b9296e562d26f0b9df09a10fbfaa261bcb7",
    "replaces": "/system/priv-app/FPMessaging/FPMessaging.apk"
   },
   {
@@ -129,10 +129,10 @@
   {
    "pkg": "com.shomer.phone",
    "repo": "Shomer-TCL/DumberKit-Phone",
-   "tag": "v0.1.1",
-   "asset": "shomer-phone-0.1.1.apk",
-   "size": 7118472,
-   "sha256": "8b20c98e9dda8eedb9ffb21c7a712d4ad4ee4841988581ee74a348fd571c3b48",
+   "tag": "v0.1.3",
+   "asset": "shomer-phone-0.1.3.apk",
+   "size": 7134856,
+   "sha256": "3d0a2a5f18a69bee9a95d9350fc7196d8d2f157b47e0a376b52519d88daa2916",
    "replaces": "/system/priv-app/GcsDialer/GcsDialer.apk"
   },
   {
@@ -156,10 +156,10 @@
   {
    "pkg": "com.shomer.store",
    "repo": "Shomer-TCL/shomer-store",
-   "tag": "v0.1.2",
-   "asset": "shomer-store-0.1.2.apk",
+   "tag": "v0.1.3",
+   "asset": "shomer-store-0.1.3.apk",
    "size": 6137653,
-   "sha256": "a81282c1b59f206ffd6db214755740fa5873e797149bca6257e8ff5e7864112c",
+   "sha256": "a4aace9b1dd4e28a2b5abb2b3522482c8128be86eeb44b79deb2311c327af9ce",
    "install": "/system/priv-app/ShomerStore/ShomerStore.apk"
   }
  ]

@@ -1,0 +1,87 @@
+# Screenshots of apps on an Android 11 (API 30) emulator at the Flip 2's 240x320, density 120. Manual only.
+# Input: one APK per line, either a URL or "owner/repo@tag:asset" (a release asset, downloaded with GITHUB_TOKEN).
+# Empty: every app in scripts/apps.json. Each app with a launcher activity is launched and photographed:
+# launch; SOFT_LEFT; launch again, SOFT_RIGHT; DPAD_DOWN x2 (after the ROM's grants, roles and Home are applied). Artifact "screenshots": <app>-<n>-<step>.png, summary.txt,
+# and <app>-<n>-<step>-window.txt (dumpsys window) where a permission dialog had the focus.
+name: Screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      apks:
+        description: 'APKs, one per line: a URL or owner/repo@tag:asset (empty: all of scripts/apps.json)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the APKs
+        env:
+          TOKEN: ${{ github.token }}
+          APKS: ${{ inputs.apks }}
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/apks"
+          python3 - <<'PY'
+          import json, os, re, subprocess, sys, urllib.request
+          d = os.path.join(os.environ['RUNNER_TEMP'], 'apks')
+          lines = [l.strip() for l in os.environ.get('APKS', '').splitlines() if l.strip() and not l.strip().startswith('#')]
+          if not lines:
+              lines = ['%s@%s:%s' % (a['repo'], a['tag'], a['asset']) for a in json.load(open('scripts/apps.json'))['apps'] if 'TBD' not in (a['tag'], a['asset'])]
+          for i, l in enumerate(lines):
+              m = re.match(r'^([\w.-]+/[\w.-]+)@([^:\s]+):(\S+)$', l)
+              if m:
+                  subprocess.run(['python3', 'scripts/fetch.py', m.group(1), m.group(2), m.group(3), os.path.join(d, m.group(3))], check=True)
+              elif re.match(r'^https?://', l):
+                  name = re.sub(r'[^\w.-]', '_', l.rstrip('/').split('/')[-1].split('?')[0]) or 'app%d' % i
+                  if not name.endswith('.apk'): name += '.apk'
+                  h = {'User-Agent': 'shomer-rom-screenshots'}
+                  if re.match(r'^https://(api\.)?github\.com/', l): h['Authorization'] = 'Bearer ' + os.environ['TOKEN']
+                  with urllib.request.urlopen(urllib.request.Request(l, headers=h), timeout=120) as r, open(os.path.join(d, name), 'wb') as f:
+                      f.write(r.read())
+                  print('%s: %d bytes' % (l, os.path.getsize(os.path.join(d, name))))
+              else:
+                  sys.exit('::error::not a URL or owner/repo@tag:asset: ' + l)
+          PY
+          ls -l "$RUNNER_TEMP/apks"
+
+      - name: Android build-tools (aapt)
+        run: |
+          SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          BT=$(ls -d $SDK/build-tools/* | sort -V | tail -1)
+          [ -x "$BT/aapt" ] || { echo "::error::no aapt in $BT"; exit 1; }
+          echo "BT=$BT" >> $GITHUB_ENV
+
+      - name: Enable Android emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Free runner disk for the emulator
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL"; df -h /
+
+      - name: Install, launch and screenshot on Android 11
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: python3 scripts/screenshots.py "$RUNNER_TEMP/apks" "$RUNNER_TEMP/shots"
+
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: warn

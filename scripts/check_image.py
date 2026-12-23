@@ -16,6 +16,8 @@ Checks:
   labels       app names shown in the launcher
   power-off    shutdownanimation.zip is the Shomer one, plays before the screen goes dark, keeps the stock owner, mode and
                SELinux label, and no other shutdownanimation.zip in the image would be played instead
+  early        the init service that turns on force_resizable_activities during the first start is there with its script
+               (bytes, owner, mode, SELinux label), nothing else in the image uses its name, and what it needs is there
   keymap       matrix-keypad.kl differs from stock in exactly the build.py KEYMAP lines
   messaging key  exactly one MAIN + APP_EMAIL activity in the image, in Shomer Messages (others only if in DISABLE)
   telecom      the phone app's in-call service is the class stock Telecom binds (incall_default_class)
@@ -322,6 +324,30 @@ def main():
                 p = os.path.join(d, f)
                 if f == 'shutdownanimation.zip' and p != hp: errs.append('another one: ' + (B.android(p) or p))
     add('FAIL' if errs else 'PASS', 'power-off animation', '; '.join(errs) or '%s, %s, %.2f s' % (B.SHUTANIM_PATH, desc, secs))
+
+    # force_resizable_activities during the first start
+    errs = []
+    for p in sorted(B.EARLY):
+        hp = B.host(p)
+        if not os.path.isfile(hp) or os.path.islink(hp): errs.append('missing ' + p); continue
+        if open(hp, 'rb').read() != B.early_data(p): errs.append(p + ' is not the file in init/')
+        if not B.DRY:
+            s = os.stat(hp)
+            if (s.st_uid, s.st_gid, s.st_mode & 0o7777) != (0, 0, 0o644): errs.append(p + ': owner or mode is not 0:0 0644')
+            if B.getlabel(hp) != B.LABEL: errs.append('%s: SELinux label is %s' % (p, B.getlabel(hp)))
+    for p in ['/system/bin/' + x for x in ('sh', 'cmd', 'service', 'log', 'sleep')] + ['/system/priv-app/Shell/Shell.apk']:
+        if not os.path.lexists(B.host(p)) and not (B.DRY and p.endswith(('/log', '/sleep'))): errs.append('missing ' + p)  # DRY trees have no symlinks
+    zygote = False
+    for part, d in (('system', 'system/etc/init'), ('system', 'system/system_ext/etc/init'), ('product', 'etc/init'), ('vendor', 'etc/init')):
+        for dd, _, fs in os.walk(os.path.join(B.R[part], d)):
+            for f in fs:
+                p = os.path.join(dd, f)
+                if os.path.islink(p) or p == B.host('/system/etc/init/shomer-early-settings.rc'): continue
+                t = open(p, 'rb').read()
+                if b'shomer_early_settings' in t: errs.append('service name also in ' + (B.android(p) or p))
+                if f == 'init.rc' and re.search(rb'(?m)^\s*trigger zygote-start\s*$', t): zygote = True
+    if not zygote: errs.append('init.rc never triggers zygote-start')
+    add('FAIL' if errs else 'PASS', 'early settings', '; '.join(errs) or 'force_resizable_activities=1 is written during the first start (%s)' % ', '.join(sorted(B.EARLY)))
 
     # keymap
     errs = []

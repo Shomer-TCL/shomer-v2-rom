@@ -49,6 +49,15 @@ SHUTANIM_SRC = os.path.join(HERE, '..', 'media', 'shutdownanimation.zip')  # mad
 SHUTANIM_SHA = '40b9a304f121631bea464973f6b905b8376c3e4b82940280b6f6beb180734231'
 SHUTANIM_STOCK_SHA = 'ea94283174c46e85c8ac35fd994cbb0fd27779c601223ea63c698bb27e9d449b'
 SHUTANIM_MAX_S = 3.4  # the screen goes dark 4 s after power off is chosen (getScreenTurnOffTime), less start-up time
+# Global setting force_resizable_activities=1 from the very first start. ActivityTaskManagerService.retrieveSettings (stock
+# services.jar) reads it once per start and turns apps on secondary displays (AARE) on or off with it; ShomerSetup runs
+# too late for that. An init service, not critical, writes it while the system server is still starting. The script can't
+# be in /system/etc/init: init reads every file there as an .rc file.
+EARLY = {  # path in the image: file in init/
+    '/system/etc/init/shomer-early-settings.rc': 'shomer-early-settings.rc',
+    '/system/etc/shomer-early-settings.sh': 'shomer-early-settings.sh',
+}
+def early_data(p): return open(os.path.join(HERE, '..', 'init', EARLY[p]), 'rb').read()
 OTACERTS = '/system/etc/security/otacerts.zip'
 PLAT_MAC = '/system/etc/selinux/plat_mac_permissions.xml'
 VENDOR_MAC = '/vendor/etc/selinux/vendor_mac_permissions.xml'
@@ -515,6 +524,7 @@ def phase_edit():
     feat = '/system/etc/permissions/android.software.activities_on_secondary_displays.xml'
     if not os.path.exists(host(feat)):
         newfile(feat, b'<?xml version="1.0" encoding="utf-8"?>\n<!-- Needed by AARE (apps on its virtual display) -->\n<permissions>\n    <feature name="android.software.activities_on_secondary_displays" />\n</permissions>\n')
+    for p in sorted(EARLY): newfile(p, early_data(p), LABEL)
     appops = {pkg: [x for x in a['perms'] if x in levels and is_appop(levels[x])] for pkg, a in newpk.items()}
 
     # 7. mac_permissions: one production signer; packages that were platform/media signed keep that seinfo
@@ -671,7 +681,7 @@ SPECIAL = {
     'com.shomer.messages': 'Default SMS app (config_defaultSms overlay).',
     'com.shomer.launcher': 'Home app (replaces Launcher3); notification access and Do Not Disturb access by default (overlay: config_defaultListenerAccessPackages, config_defaultDndAccessPackages).',
     'com.shomer.keyboard': 'Turned on and made the default keyboard by ShomerSetup.',
-    'com.shomer.aare': 'Global setting force_resizable_activities=1 (ShomerSetup) and feature android.software.activities_on_secondary_displays.',
+    'com.shomer.aare': 'Global setting force_resizable_activities=1 (written during the first start by the init service shomer_early_settings, /system/etc/shomer-early-settings.sh; ShomerSetup also sets it) and feature android.software.activities_on_secondary_displays.',
     'com.shomer.romsetup': 'The ROM helper itself (setup-app/): WRITE_SECURE_SETTINGS, app-op, device-admin, role and component-state rights. At every boot it also turns off the launcher entries of com.mediatek.gnss.nonframeworklbs/.MainActivity and com.android.settings/.Settings.',
 }
 

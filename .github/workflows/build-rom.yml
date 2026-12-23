@@ -114,7 +114,7 @@ jobs:
       - name: Check (apksigner verify, signers, no TCL certs)
         run: sudo -E env "PATH=$PATH" python3 src/scripts/build.py check
 
-      - name: Check the image (apps, versions, launcher entries, MenuBar fix, labels, power-off animation, keymap, in-call service, grants)
+      - name: Check the image (apps, versions, launcher entries, MenuBar fix, labels, power-off animation, early settings, keymap, in-call service, grants)
         run: sudo -E env "PATH=$PATH" python3 src/scripts/check_image.py
 
       - name: e2fsck, zerofree, write images back, vbmeta, compress and split

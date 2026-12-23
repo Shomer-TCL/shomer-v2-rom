@@ -9,4 +9,8 @@
     <string name="config_defaultListenerAccessPackages" translatable="false">com.shomer.launcher</string>
     <!-- Do Not Disturb access: the launcher's DND tile and the phone app's ringer toggle. -->
     <string name="config_defaultDndAccessPackages" translatable="false">com.android.camera2:com.shomer.launcher:com.shomer.phone</string>
+    <!-- TCL's install lock (stock PackageManagerService): with this false, every install after boot fails
+         ("Failed rename") unless Settings.System install_enable is 0. build.py also sets
+         sys.system_server.install.enable=0 in /vendor/build.prop, and ShomerSetup sets install_enable to 0. -->
+    <bool name="def_allow_install_app">true</bool>
 </resources>

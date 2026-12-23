@@ -56,6 +56,8 @@ public class BootReceiver extends BroadcastReceiver {
         "com.mediatek.gnss.nonframeworklbs/com.mediatek.gnss.nonframeworklbs.MainActivity",
         "com.android.settings/com.android.settings.Settings",
     };
+    /** TCL's Settings.System key: 0 = app installs allowed after boot (the stock *#*#2880#*#* code sets it). */
+    static final String INSTALL_ENABLE = "install_enable";
     static final String ROLE_CALL_SCREENING = "android.app.role.CALL_SCREENING";
 
     @Override
@@ -133,6 +135,15 @@ public class BootReceiver extends BroadcastReceiver {
                 // app not installed
             } catch (Throwable t) { Log.w(TAG, "appop " + o[0] + " " + o[1], t); }
         }
+        // TCL's install lock (stock PackageManagerService): installs after boot are refused unless this system
+        // setting is 0 (or def_allow_install_app is true, which the framework overlay sets). Privileged apps may write it.
+        try {
+            ContentResolver cr = ctx.getContentResolver();
+            if (Settings.System.getInt(cr, INSTALL_ENABLE, 1) != 0) {
+                Settings.System.putInt(cr, INSTALL_ENABLE, 0);
+                Log.i(TAG, INSTALL_ENABLE + " set to 0 (installs allowed)");
+            }
+        } catch (Throwable t) { Log.w(TAG, INSTALL_ENABLE, t); }
         // Do Not Disturb access for the phone app (ringer toggle). Android 11 lets only the system uid or the
         // shell change it, so this is expected to be refused; config_defaultDndAccessPackages covers a fresh phone.
         if (installed(ctx, PHONE)) {

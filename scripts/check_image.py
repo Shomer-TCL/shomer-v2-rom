@@ -7,6 +7,8 @@ Checks:
                production key, and its versionName is the version in its apps.json asset name
   settings     Shomer Settings is in the image
   overlay      the framework defaults overlay has the expected values
+  install lock /vendor/build.prop differs from stock in exactly the build.py VENDOR_PROPS lines, and the
+               overlay sets def_allow_install_app true (TCL's lock on installs after boot is off)
   launcher     every MAIN/LAUNCHER activity and activity-alias in the image belongs to a Shomer app, is in KEEP_LAUNCHER,
                or is turned off by ShomerSetup (BootReceiver.DISABLE)
   menubar      the dex of every Shomer app with an activity has "removeMenuBar" and "android.widget.MenuBar"
@@ -138,16 +140,16 @@ def badging(apk):
     lab = re.search(r"^application-label:'([^']*)'", t, re.M) or re.search(r"^application: label='([^']*)'", t, re.M)
     return (m.group(1) if m else None), (m.group(2) if m else None), (lab.group(1) if lab else None)
 
-def string_values(apk, name):
+def string_values(apk, name, typ='string'):
     t = subprocess.run([AAPT2, 'dump', 'resources', apk], capture_output=True, text=True).stdout
     vals, take = [], False
     for line in t.splitlines():
         s = line.strip()
         if s.startswith('resource '):
-            take = s.split(' ')[2] == 'string/' + name
+            take = s.split(' ')[2] == typ + '/' + name
             continue
         if take:
-            m = re.match(r'^\(([^)]*)\) "(.*)"$', s)
+            m = re.match(r'^\(([^)]*)\) "(.*)"$', s) if typ == 'string' else re.match(r'^\(([^)]*)\) (\S+)$', s)
             if m: vals.append(m.group(2))
     return vals
 
@@ -215,6 +217,30 @@ def main():
             got = string_values(ov, k)
             if len(got) != 1 or not v <= set(got[0].split(':')): errs.append('%s=%s (must hold %s)' % (k, got, ','.join(sorted(v))))
         add('FAIL' if errs else 'PASS', 'overlay', '; '.join(errs) or ', '.join('%s=%s' % kv for kv in OVERLAY.items()))
+
+    # install lock: vendor build.prop (only the VENDOR_PROPS lines differ from stock) and the overlay bool
+    errs = []
+    bp_hp = B.host(B.VENDOR_PROP)
+    saved = os.path.join(B.W, 'stock-vendor-build.prop')
+    if not os.path.isfile(bp_hp): errs.append('missing ' + B.VENDOR_PROP)
+    else:
+        got = open(bp_hp, 'rb').read().decode(errors='replace')
+        if os.path.isfile(saved):
+            want, e2 = B.props_apply(open(saved, 'rb').read().decode(errors='replace'), B.VENDOR_PROPS)
+            errs += e2
+            if got != want:
+                diff = ['line %d: "%s" (want "%s")' % (i + 1, g, w) for i, (g, w) in enumerate(zip(got.split('\n'), want.split('\n'))) if g != w]
+                errs.append('differs: ' + '; '.join(diff[:8]))
+        else:
+            errs.append('no saved stock copy ' + saved)
+        for k, (old, new) in B.VENDOR_PROPS.items():
+            vals = [l.partition('=')[2].strip() for l in got.split('\n') if l.partition('=')[0].strip() == k]
+            if vals != [new]: errs.append('%s=%s (want %s)' % (k, vals, new))
+    if os.path.isfile(ov):
+        got = string_values(ov, 'def_allow_install_app', 'bool')
+        if got != ['true']: errs.append('overlay def_allow_install_app=%s (want true)' % got)
+    add('FAIL' if errs else 'PASS', 'install lock', '; '.join(errs) or '%s; overlay def_allow_install_app=true' % ', '.join(
+        '%s=%s (stock %s)' % (k, v[1], v[0]) for k, v in sorted(B.VENDOR_PROPS.items())))
 
     # launcher entries
     setup_hp = B.host(B.SETUP_PATH)

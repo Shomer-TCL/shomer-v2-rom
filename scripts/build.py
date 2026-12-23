@@ -55,6 +55,12 @@ KEYMAP = {
     30: ('MESSENGER', 'ENVELOPE'),      # messaging key: stock MESSENGER is eaten by the framework, which starts
                                         # the removed com.android.mms; ENVELOPE opens the APP_EMAIL app (Shomer Messages)
 }
+# TCL's install lock. The stock (unchanged) services.jar PackageManagerService refuses every install after
+# boot when sys.system_server.install.enable is "1" (error -22, shown as "INSTALL_FAILED_INSUFFICIENT_STORAGE:
+# Failed rename"), so the Shomer Store, adb and anything else can't install or update an app.
+# Each key: (stock value, new value); the key must be in the file exactly once with the stock value.
+VENDOR_PROP = '/vendor/build.prop'
+VENDOR_PROPS = {'sys.system_server.install.enable': ('1', '0')}
 MIN_SDK = 30  # Android 11: permissions with maxSdkVersion below this are not requested at all
 
 log_lines = []
@@ -188,6 +194,19 @@ def manifest(apk):
     skipped -= perms  # also requested without a limit
     if skipped: maxsdk_skipped[m.group(1)] = sorted(skipped)
     return m.group(1), sorted(perms)
+
+def props_apply(text, props):
+    """Stock build.prop text -> (new text, errors). Changes only the given keys' values."""
+    lines, errs, seen = text.split('\n'), [], {}
+    for i, line in enumerate(lines):
+        k, eq, v = line.partition('=')
+        if eq and k.strip() in props:
+            k = k.strip(); seen[k] = seen.get(k, 0) + 1
+            if v.strip() != props[k][0]: errs.append('%s=%s (stock value should be %s)' % (k, v.strip(), props[k][0]))
+            lines[i] = k + '=' + props[k][1]
+    for k in props:
+        if seen.get(k, 0) != 1: errs.append('%s is in the file %d times (want 1)' % (k, seen.get(k, 0)))
+    return '\n'.join(lines), errs
 
 def keymap_apply(text):
     """Stock keylayout text -> (new text, errors). Changes only the KEYMAP lines, keeping their spacing."""
@@ -409,6 +428,15 @@ def phase_edit():
     overwrite(KEYLAYOUT, new_kl.encode())
     st['keymap'] = {str(k): list(v) for k, v in sorted(KEYMAP.items())}
 
+    # 5c. vendor build.prop: TCL's install lock off (VENDOR_PROPS); the stock copy is kept in W for check_image.py
+    bp = open(host(VENDOR_PROP), 'rb').read()
+    new_bp, errs = props_apply(bp.decode(), VENDOR_PROPS)
+    if errs: die(VENDOR_PROP + ': ' + '; '.join(errs))
+    if not DRY:
+        with open(os.path.join(W, 'stock-vendor-build.prop'), 'wb') as f: f.write(bp)
+    overwrite(VENDOR_PROP, new_bp.encode())
+    st['vendor_props'] = {k: list(v) for k, v in sorted(VENDOR_PROPS.items())}
+
     # 6. permissions
     levels = perm_levels()
     cfg = privapp_config()
@@ -474,7 +502,7 @@ def phase_edit():
     st['removed'] = [x['path'] for x in lst if x['verdict'] == 'SAFE TO REMOVE']
     st['replaced'] = {a['replaces']: a['pkg'] for a in apps if 'replaces' in a}
     if not DRY: save_state(st)
-    else: print(json.dumps({k: st[k] for k in ('privapp', 'defperm', 'appops', 'seinfo', 'bootanim', 'keymap', 'maxsdk_skipped')}, indent=1))
+    else: print(json.dumps({k: st[k] for k in ('privapp', 'defperm', 'appops', 'seinfo', 'bootanim', 'keymap', 'vendor_props', 'maxsdk_skipped')}, indent=1))
 
 def phase_sign():
     st = load_state()
@@ -644,6 +672,9 @@ def phase_docs():
     if 'keymap' in st:
         a('- Keypad layout `%s`: %s; every other line is as in stock.' % (KEYLAYOUT, '; '.join(
             'key %s %s -> %s' % (k, v[0], v[1]) for k, v in sorted(st['keymap'].items(), key=lambda kv: int(kv[0])))))
+    if 'vendor_props' in st:
+        a('- `%s`: %s, so apps can be installed and updated after boot (TCL\'s stock install lock is off; the framework overlay also sets `def_allow_install_app` true and ShomerSetup sets the system setting `install_enable` to 0). Every other line is as in stock.' % (VENDOR_PROP, '; '.join(
+            '`%s` %s -> %s' % (k, v[0], v[1]) for k, v in sorted(st['vendor_props'].items()))))
     a('')
     a('## Signing\n')
     a('- Every APK (%d, including framework-res.apk, mediatek-res and the flattened APEX apps) was zipaligned and signed v1+v2+v3 with the Shomer production key (cert SHA-256 `%s`).' % (len(st['signed']), PROD_SHA))

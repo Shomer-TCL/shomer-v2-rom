@@ -129,10 +129,10 @@
   {
    "pkg": "com.shomer.phone",
    "repo": "Shomer-TCL/DumberKit-Phone",
-   "tag": "v0.1.3",
-   "asset": "shomer-phone-0.1.3.apk",
+   "tag": "v0.1.4",
+   "asset": "shomer-phone-0.1.4.apk",
    "size": 7134856,
-   "sha256": "3d0a2a5f18a69bee9a95d9350fc7196d8d2f157b47e0a376b52519d88daa2916",
+   "sha256": "bb340ad6ef8db04b9a81c2c4474f107c6d072bcaa7517c5feff168ce57963618",
    "replaces": "/system/priv-app/GcsDialer/GcsDialer.apk"
   },
   {

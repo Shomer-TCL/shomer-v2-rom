@@ -75,19 +75,19 @@
   {
    "pkg": "com.shomer.gallery",
    "repo": "Shomer-TCL/G9",
-   "tag": "v0.1.1",
-   "asset": "g9-shomer-0.1.1.apk",
-   "size": 2602483,
-   "sha256": "d125bf87670eae63aa601585c4fb441bfc43e5f1034fae9e2e4472547abfa8b7",
+   "tag": "v0.1.2",
+   "asset": "shomer-gallery-0.1.2.apk",
+   "size": 2676211,
+   "sha256": "81b8d77b8334e0ba54a34176bbd993d62a6b07984df1e60c49fa80288b94b595",
    "replaces": "/system/app/JrdGallery/JrdGallery.apk"
   },
   {
    "pkg": "com.shomer.keyboard",
    "repo": "Shomer-TCL/TT9-dictate",
-   "tag": "v0.1.2",
-   "asset": "shomer-keyboard-0.1.2.apk",
-   "size": 30329095,
-   "sha256": "0b96b0fca420648ade17e0683ab42fd0ebbf16aa6f58d1f7c863178b2cc30c4b",
+   "tag": "v0.1.3",
+   "asset": "shomer-keyboard-0.1.3.apk",
+   "size": 30345479,
+   "sha256": "2e0f0fb4c7f5838d3f74fb2b3eaf00a9c9f3380f696979fbdceb77ff75e366d6",
    "replaces": "/system/app/KikaIME_TF/KikaIME_TF.apk"
   },
   {
@@ -102,10 +102,10 @@
   {
    "pkg": "com.shomer.messages",
    "repo": "Shomer-TCL/flip-messages",
-   "tag": "v0.1.3",
-   "asset": "shomer-messages-0.1.3.apk",
-   "size": 8141298,
-   "sha256": "d741a9cae914becdb646f1d60181e7d603924ca4b2895e71e470dc427c34db0f",
+   "tag": "v0.1.4",
+   "asset": "shomer-messages-0.1.4.apk",
+   "size": 8145394,
+   "sha256": "f47c521e8b87e9859f796938abd608371f1284de0874938066ace2266dd15e25",
    "replaces": "/system/priv-app/FPMessaging/FPMessaging.apk"
   },
   {
@@ -129,10 +129,10 @@
   {
    "pkg": "com.shomer.phone",
    "repo": "Shomer-TCL/DumberKit-Phone",
-   "tag": "v0.1.4",
-   "asset": "shomer-phone-0.1.4.apk",
-   "size": 7134856,
-   "sha256": "bb340ad6ef8db04b9a81c2c4474f107c6d072bcaa7517c5feff168ce57963618",
+   "tag": "v0.1.5",
+   "asset": "shomer-phone-0.1.5.apk",
+   "size": 7134799,
+   "sha256": "f00bd38872c11e3e81cf6d08fd95342aae3433749a19a5f11a10838c040318fd",
    "replaces": "/system/priv-app/GcsDialer/GcsDialer.apk"
   },
   {

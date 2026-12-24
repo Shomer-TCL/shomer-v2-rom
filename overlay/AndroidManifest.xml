@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shomer ROM defaults for the framework: default dialer, SMS app, call screening app and system
+     gallery, notification access for the launcher, DND access for the launcher and the phone app,
+     app installs after boot allowed (TCL's def_allow_install_app).
+     Static overlay in /product/overlay, built by build-rom.yml. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.shomer.overlay.framework" android:versionCode="1" android:versionName="1.0">
+    <overlay android:targetPackage="android" android:isStatic="true" android:priority="900" />
+    <application android:hasCode="false" />
+</manifest>

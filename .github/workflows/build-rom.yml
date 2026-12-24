@@ -1,0 +1,197 @@
+# Builds the Shomer v2 ROM from the stock TCL Flip 2 T408DL (KEKA) super. Manual only.
+# Result: main = one fresh commit (super.gz parts, vbmeta.img, SHA256SUMS, BUILD.md, plus this workflow and its sources)
+# and a release "Shomer v2 ROM build N" (tag v2-build-N, N = the highest existing v2-build-N + 1) with two assets:
+# super.raw.gz (the same bytes as the super.gz parts joined) and SHA256SUMS (of super.raw.gz and of the raw super).
+# scripts/check_image.py checks the finished image before it is packed; any FAIL stops the build.
+#
+# Secrets: ROM_KEYSTORE_B64 (production key, PKCS#12, base64), ROM_KEYSTORE_PASS, ROM_TOKEN (reads the private app repos, pushes main).
+name: Build ROM
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-rom
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      W: ${{ github.workspace }}/../w
+      OUT: ${{ github.workspace }}/../out
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          path: src
+
+      - name: Build number (next after the existing v2-build-N releases)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(python3 - <<'PY'
+          import json, os, re, urllib.request
+          tags, page = [], 1
+          while True:
+              r = urllib.request.Request("https://api.github.com/repos/%s/releases?per_page=100&page=%d" % (os.environ["GITHUB_REPOSITORY"], page),
+                      headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+              d = json.load(urllib.request.urlopen(r))
+              tags += [x["tag_name"] for x in d]
+              if len(d) < 100: break
+              page += 1
+          print(max([int(m.group(1)) for t in tags for m in [re.match(r"^v2-build-(\d+)$", t)] if m] or [0]) + 1)
+          PY
+          )
+          [ -n "$N" ] || { echo "::error::could not work out the build number"; exit 1; }
+          echo "BUILD_N=$N" >> $GITHUB_ENV
+          echo "This is build $N (tag v2-build-$N)" | tee -a $GITHUB_STEP_SUMMARY
+
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pigz attr e2fsprogs zerofree > /dev/null
+          SDK=${ANDROID_HOME:-/usr/local/lib/android/sdk}
+          BT=""
+          for d in $(ls -d $SDK/build-tools/* | sort -V -r); do
+            if [ -x $d/aapt ] && [ -x $d/aapt2 ] && [ -x $d/apksigner ] && [ -x $d/zipalign ] && [ -x $d/d8 ]; then BT=$d; break; fi
+          done
+          [ -n "$BT" ] || { echo "::error::no Android build-tools with aapt/aapt2/apksigner/zipalign/d8"; exit 1; }
+          AJAR=$(ls -d $SDK/platforms/android-*/android.jar | sort -V | tail -1)
+          echo "BT=$BT" >> $GITHUB_ENV; echo "AJAR=$AJAR" >> $GITHUB_ENV
+          echo "build-tools: $BT  android.jar: $AJAR"; java -version 2>&1 | head -1
+          mkdir -p "$W" "$OUT" "$W/apks" "$W/meta"
+          curl -fsSL "https://android.googlesource.com/platform/external/avb/+/refs/heads/main/avbtool.py?format=TEXT" | base64 -d > "$W/avbtool.py"
+          python3 "$W/avbtool.py" version
+          echo "AVBTOOL=$W/avbtool.py" >> $GITHUB_ENV
+          df -h "$W" | tail -1
+
+      - name: Download stock super, boot animation, apps
+        env:
+          TOKEN: ${{ secrets.ROM_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          cd src
+          for f in super-lpmetadata.json lp-extract.json; do
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
+              "https://api.github.com/repos/${{ github.repository }}/contents/meta/$f?ref=stock-t408dl-keka" -o "$W/meta/$f"
+          done
+          TOKEN=$GH_TOKEN python3 scripts/fetch.py ${{ github.repository }} stock-keka super.gz "$W/super.gz"
+          TOKEN=$GH_TOKEN python3 scripts/fetch.py ${{ github.repository }} bootanim bootanimation.zip "$W/bootanimation.zip"
+          python3 - <<'PY'
+          import json, subprocess, os, sys
+          apps = json.load(open('scripts/apps.json'))['apps']
+          tbd = [a['pkg'] for a in apps if any(str(a.get(k)) == 'TBD' for k in ('tag', 'asset', 'size', 'sha256'))]
+          if tbd: sys.exit('::error::scripts/apps.json: fill in tag, asset, size and sha256 for ' + ', '.join(tbd))
+          for a in apps:
+              subprocess.run(['python3', 'scripts/fetch.py', a['repo'], a['tag'], a['asset'], os.path.join(os.environ['W'], 'apks', a['asset'])], check=True)
+          PY
+
+      - name: Build ShomerSetup and the defaults overlay
+        run: bash src/scripts/build_small_apks.sh "$BT" "$AJAR" "$W/small"
+
+      - name: Unpack stock super and mount system, vendor, product
+        run: sudo -E env "PATH=$PATH" META="$W/meta" python3 src/scripts/build.py extract
+
+      - name: Remove, replace and add apps; permissions; boot and power-off animation; mac_permissions; otacerts
+        run: sudo -E env "PATH=$PATH" APKS="$W/apks" SMALL="$W/small" BOOTANIM="$W/bootanimation.zip" python3 src/scripts/build.py edit
+
+      - name: Re-sign every APK with the production key
+        env:
+          KS_B64: ${{ secrets.ROM_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ROM_KEYSTORE_PASS }}
+        run: |
+          umask 077; K=$RUNNER_TEMP/k; mkdir -p $K
+          printf '%s' "$KS_B64" | base64 -d > $K/ks.p12
+          printf '%s' "$KS_PASS" > $K/pw
+          sudo -E env "PATH=$PATH" KS=$K/ks.p12 KSPASS=$K/pw python3 src/scripts/build.py sign
+          rm -rf $K
+
+      - name: Check (apksigner verify, signers, no TCL certs)
+        run: sudo -E env "PATH=$PATH" python3 src/scripts/build.py check
+
+      - name: Check the image (apps, versions, launcher entries, MenuBar fix, labels, power-off animation, early settings, keymap, in-call service, grants)
+        run: sudo -E env "PATH=$PATH" python3 src/scripts/check_image.py
+
+      - name: e2fsck, zerofree, write images back, vbmeta, compress and split
+        run: |
+          sudo -E env "PATH=$PATH" python3 src/scripts/build.py pack
+          sudo chown -R $(id -u):$(id -g) "$W" "$OUT"
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" BUILD_DATE="$(date -u +%Y-%m-%dT%H:%MZ)" python3 src/scripts/build.py docs
+          ls -l "$OUT"
+
+      - name: Commit to main (one fresh commit)
+        env:
+          TOKEN: ${{ secrets.ROM_TOKEN }}
+        run: |
+          set -e
+          R=$W/commit; rm -rf $R; mkdir -p $R
+          (cd src && git ls-files -z | grep -zv -e '^super\.gz\.part-' -e '^vbmeta\.img$' -e '^SHA256SUMS$' -e '^BUILD\.md$' | xargs -0 cp --parents -t $R)
+          cp "$OUT"/super.gz.part-* "$OUT"/vbmeta.img "$OUT"/SHA256SUMS "$OUT"/BUILD.md $R/
+          cd $R
+          git init -q -b main
+          git config user.name "Roger Briggs"; git config user.email "roger.briggs@fromassistant.com"
+          git add -A
+          git commit -q -m "Shomer v2 ROM build $BUILD_N" -m "From stock T408DL KEKA super. Run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          git -c http.postBuffer=1048576000 push -q --force "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" main
+          echo "SHA=$(git rev-parse HEAD)" >> $GITHUB_ENV
+          git rev-parse HEAD
+
+      - name: Release files (super.raw.gz, SHA256SUMS) and verify them
+        run: |
+          set -e
+          T=$W/rel; rm -rf $T; mkdir -p $T
+          cat "$OUT"/super.gz.part-* > $T/super.raw.gz
+          RAW_BYTES=$(python3 -c "import json; print(json.load(open('$W/meta/lp-extract.json'))['raw_super_bytes'])")
+          RAW_SHA=$(python3 -c "import json; print(json.load(open('$W/state.json'))['super_sha256'])")
+          GZ_SHA=$(python3 -c "import json; print(json.load(open('$W/state.json'))['super_gz_sha256'])")
+          (cd $T && echo "$GZ_SHA  super.raw.gz" > SHA256SUMS && echo "$RAW_SHA  super.img" >> SHA256SUMS)
+          cat $T/SHA256SUMS
+          # verify: same bytes as pack's super.gz, gzip intact, unpacks to the raw super's size and SHA-256
+          (cd $T && sha256sum -c --ignore-missing SHA256SUMS)
+          gunzip -t $T/super.raw.gz
+          read GOT_BYTES GOT_SHA < <(pigz -dc $T/super.raw.gz | python3 -c "
+          import hashlib, sys
+          h, n = hashlib.sha256(), 0
+          while True:
+              b = sys.stdin.buffer.read(1 << 22)
+              if not b: break
+              h.update(b); n += len(b)
+          print(n, h.hexdigest())")
+          [ "$GOT_BYTES" = "$RAW_BYTES" ] || { echo "::error::super.raw.gz unpacks to $GOT_BYTES bytes, want $RAW_BYTES"; exit 1; }
+          [ "$GOT_SHA" = "$RAW_SHA" ] || { echo "::error::super.raw.gz unpacks to SHA-256 $GOT_SHA, want $RAW_SHA"; exit 1; }
+          [ "$(ls $T | tr '\n' ' ')" = "SHA256SUMS super.raw.gz " ] || { echo "::error::unexpected release files: $(ls $T)"; exit 1; }
+          echo "super.raw.gz $(stat -c %s $T/super.raw.gz) bytes, gunzip -t OK, unpacks to $RAW_BYTES bytes, SHA-256 OK" | tee -a $GITHUB_STEP_SUMMARY
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          T=$W/rel
+          TAG="v2-build-$BUILD_N"
+          REL=$(python3 - <<PY
+          import json, urllib.request, os
+          body = {"tag_name": "$TAG", "target_commitish": "$SHA", "name": "Shomer v2 ROM build $BUILD_N",
+                  "body": "super.raw.gz is one gzip of the raw super (the same bytes as the super.gz parts on main joined); SHA256SUMS has the SHA-256 of super.raw.gz and of the raw super.img. vbmeta.img and BUILD.md are on main (commit $SHA)."}
+          r = urllib.request.Request("https://api.github.com/repos/${{ github.repository }}/releases", data=json.dumps(body).encode(), method="POST",
+                  headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+          print(json.load(urllib.request.urlopen(r))["id"])
+          PY
+          )
+          for f in super.raw.gz SHA256SUMS; do
+            case $f in *.gz) CT=application/gzip;; *) CT=text/plain;; esac
+            curl -fsS -o /dev/null -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: $CT" \
+              --data-binary @$T/$f "https://uploads.github.com/repos/${{ github.repository }}/releases/$REL/assets?name=$f"
+          done
+          echo "Release $TAG (id $REL), assets super.raw.gz $(stat -c %s $T/super.raw.gz) bytes and SHA256SUMS, main $SHA" | tee -a $GITHUB_STEP_SUMMARY
+
+      - name: Clean up mounts
+        if: always()
+        run: |
+          for p in product vendor system; do sudo umount "$W/mnt/$p" 2>/dev/null || true; done
+          rm -rf "$RUNNER_TEMP/k"

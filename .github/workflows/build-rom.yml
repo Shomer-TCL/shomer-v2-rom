@@ -30,6 +30,11 @@ jobs:
         with:
           path: src
 
+      - name: Every app is its newest release (scripts/apps.json against Shomer-TCL/releases and the app repos)
+        env:
+          TOKEN: ${{ secrets.ROM_TOKEN }}
+        run: python3 src/scripts/check_pins.py
+
       - name: Build number (next after the existing v2-build-N releases)
         env:
           GH_TOKEN: ${{ github.token }}

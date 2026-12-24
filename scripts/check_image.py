@@ -5,6 +5,7 @@ any FAIL stops the build, so nothing is committed or released.
 Checks:
   apps         every apps.json app is at its path, is the package apps.json names, is signed with the
                production key, and its versionName is the version in its apps.json asset name
+  folder times every apps.json app's folder has the time of this build, so a phone flashed without a wipe reads the app again
   settings     Shomer Settings is in the image
   overlay      the framework defaults overlay has the expected values
   install lock /vendor/build.prop differs from stock in exactly the build.py VENDOR_PROPS lines, and the
@@ -202,6 +203,14 @@ def main():
         else:
             present[a['pkg']] = a
             add('PASS', name, '%s versionName %s (%s %s), production key' % (a['path'], ver, a['repo'], a['tag']))
+
+    # app folders newer than anything an earlier ROM left in the phone's package cache (build.py touch_app_dirs)
+    ad = B.load_state().get('app_dirs') if not B.DRY else None
+    if not ad: add('FAIL', 'folder times', 'build.py did not set them')
+    else:
+        want = {os.path.dirname(a['path']) for a in apps}
+        bad = sorted(d for d in want if d not in ad['dirs'] or int(os.stat(B.host(d)).st_mtime) < ad['time'])
+        add('FAIL' if bad else 'PASS', 'folder times', ('older than this build: ' + ', '.join(bad)) if bad else '%d app folders carry the time of this build' % len(want))
 
     # settings
     st = [a for a in apps if a['pkg'] == SETTINGS_PKG]

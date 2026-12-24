@@ -16,7 +16,7 @@ Environment:
   KS / KSPASS  keystore (PKCS#12) and its password file     BT  Android build-tools dir
   DRY=<stock tree root>  test mode: reads a checked-out stock tree, writes nothing, prints actions
 """
-import hashlib, json, os, re, shutil, stat, struct, subprocess, sys, zipfile, io, base64
+import hashlib, json, os, re, shutil, stat, struct, subprocess, sys, time, zipfile, io, base64
 from concurrent.futures import ThreadPoolExecutor
 from xml.sax.saxutils import quoteattr
 
@@ -197,6 +197,19 @@ def newfile(p, data, label=None, mode=0o644):
     if DRY: return
     with open(hp, 'wb') as f: f.write(data)
     os.chown(hp, 0, 0); os.chmod(hp, mode); setlabel(hp, label)
+
+def touch_app_dirs(st):
+    """Give the folder of every app we put in the image the time of this build.
+    Android keeps what it read from an app (version, permissions, screens) in /data/system/package_cache and reads the app
+    again only if its FOLDER is newer than that. overwrite() does not change the folder's time, so an app whose folder had
+    nothing to remove (Note has no oat/) kept its old version number on a phone flashed without a wipe."""
+    dirs = [os.path.dirname(a.get('replaces') or a['install']) for a in json.load(open(os.path.join(HERE, 'apps.json')))['apps']]
+    dirs.append(os.path.dirname(SETUP_PATH))
+    now = int(time.time())
+    for d in dirs:
+        if not DRY: os.utime(host(d), (now, now))
+    st['app_dirs'] = {'time': now, 'dirs': sorted(dirs)}
+    log('folder time set to this build for', len(dirs), 'apps')
 
 # ---------------------------------------------------------------- power-off animation
 def shutanim_check(data):
@@ -585,6 +598,7 @@ def phase_sign():
     for r in bad: log(r[0], r[1])
     if bad: die('%d APKs failed to sign' % len(bad))
     log('signed', sum(1 for r in res if r[1] == 'signed'), 'kept', sum(1 for r in res if r[1] == 'kept'))
+    touch_app_dirs(st)
     st['signed'] = [r[0] for r in res if r[1] == 'signed']
     save_state(st)
 

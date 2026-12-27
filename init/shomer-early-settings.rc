@@ -1,0 +1,11 @@
+# Shomer ROM: Global settings that must be there before the activity manager reads them on the very first boot
+# (/system/etc/shomer-early-settings.sh). Not critical: if it fails, the phone starts as it would without it.
+service shomer_early_settings /system/bin/sh /system/etc/shomer-early-settings.sh
+    user shell
+    group shell log readproc
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on zygote-start
+    start shomer_early_settings

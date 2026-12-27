@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="config_defaultDialer" translatable="false">com.shomer.phone</string>
+    <string name="config_defaultSms" translatable="false">com.shomer.messages</string>
+    <!-- CALL_SCREENING role (blocked numbers); the phone app has a CallScreeningService. -->
+    <string name="config_defaultCallScreening" translatable="false">com.shomer.phone</string>
+    <!-- SYSTEM_GALLERY role: write_media_images/video app ops, so the gallery edits and deletes without a prompt. -->
+    <string name="config_systemGallery" translatable="false">com.shomer.gallery</string>
+    <string name="config_defaultListenerAccessPackages" translatable="false">com.shomer.launcher</string>
+    <!-- Do Not Disturb access: the launcher's DND tile and the phone app's ringer toggle. -->
+    <string name="config_defaultDndAccessPackages" translatable="false">com.android.camera2:com.shomer.launcher:com.shomer.phone</string>
+    <!-- TCL's install lock (stock PackageManagerService): with this false, every install after boot fails
+         ("Failed rename") unless Settings.System install_enable is 0. build.py also sets
+         sys.system_server.install.enable=0 in /vendor/build.prop, and ShomerSetup sets install_enable to 0. -->
+    <bool name="def_allow_install_app">true</bool>
+</resources>

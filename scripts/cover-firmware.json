@@ -1,0 +1,14 @@
+{
+  "repo": "Shomer-TCL/joy-system-ui",
+  "tag": "v0.1.5",
+  "asset": "services-cover-ready.jar",
+  "size": 13468422,
+  "sha256": "f806d20bcd1f1d1782549037f6313573e5908bbae124b942dbc023eaa6046f58",
+  "stock_sha256": "6bae16b0930bb628a31f0df5eebb68cff96874bc726df97eda28c747a2f1dbf4",
+  "source_commit": "f21a78f26c9b8520a8c2ccbea6932ba2c3dcc611",
+  "path": "/system/framework/services.jar",
+  "stale_preopt": [
+    {"path": "/system/framework/oat/arm/services.odex", "size": 13595292, "git_blob": "0ccb4e6598b73cf59f80dd624ee40b0e7da74cce"},
+    {"path": "/system/framework/oat/arm/services.vdex", "size": 136241, "git_blob": "acf086e12cb51144756e93fe458789fa8a20651d"}
+  ]
+}

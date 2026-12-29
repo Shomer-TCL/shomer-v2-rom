@@ -178,6 +178,19 @@ def main():
     unreadable = [p for p, t in trees.items() if t is None]
     if unreadable: add('WARN', 'manifests', 'aapt2 could not read %d APKs (skipped in the launcher check): %s' % (len(unreadable), ', '.join(unreadable[:10])))
 
+    # Verify the coordinated cover firmware and exact companion marker contract.
+    try:
+        B.COVER.verify_installed(B.COVER.load(), B.host, B.getlabel,
+                                  B.load_state().get('cover_brightness'))
+        for pkg, markers in (('com.android.systemui', (B.COVER.MARKER, B.COVER.KEY)),
+                             ('com.shomer.settings', (B.COVER.KEY,))):
+            a = next(x for x in apps if x['pkg'] == pkg)
+            if not B.COVER.has_markers(B.host(a['path']), markers):
+                raise ValueError('installed companion marker missing: ' + pkg)
+        add('PASS', 'cover brightness firmware', 'exact patched services.jar; stock preopt removed; compatible companions')
+    except (ValueError, OSError, KeyError, StopIteration) as e:
+        add('FAIL', 'cover brightness firmware', str(e))
+
     # apps: path, package, production signer, versionName == asset version
     present = {}
     with ThreadPoolExecutor(4) as ex:

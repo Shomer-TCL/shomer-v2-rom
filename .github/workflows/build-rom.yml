@@ -1,7 +1,8 @@
 # Builds the Shomer v2 ROM from the stock TCL Flip 2 T408DL (KEKA) super. Manual only.
-# Result: main = one fresh commit (super.gz parts, vbmeta.img, SHA256SUMS, BUILD.md, plus this workflow and its sources)
+# With explicit publish=true only: main = one fresh commit (super.gz parts, vbmeta.img, SHA256SUMS, BUILD.md, plus this workflow and its sources)
 # and a release "Shomer v2 ROM build N" (tag v2-build-N, N = the highest existing v2-build-N + 1) with two assets:
 # super.raw.gz (the same bytes as the super.gz parts joined) and SHA256SUMS (of super.raw.gz and of the raw super).
+# publish=false (default) keeps a checked candidate in Actions instead, without moving main.
 # scripts/check_image.py checks the finished image before it is packed; any FAIL stops the build.
 #
 # Secrets: ROM_KEYSTORE_B64 (production key, PKCS#12, base64), ROM_KEYSTORE_PASS, ROM_TOKEN (reads the private app repos, pushes main).
@@ -9,6 +10,15 @@ name: Build ROM
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Explicitly publish a checked ROM (false retains an Actions candidate only)"
+        type: boolean
+        default: false
+      expected_build:
+        description: "Expected next ROM build number"
+        type: string
+        default: "10"
 
 permissions:
   contents: write
@@ -25,19 +35,31 @@ jobs:
       W: ${{ github.workspace }}/../w
       OUT: ${{ github.workspace }}/../out
     steps:
-      - name: Checkout main
+      - name: Checkout exact ROM source
         uses: actions/checkout@v4
         with:
           path: src
 
+      - name: Capture current main without changing it
+        run: |
+          BASE=$(git ls-remote https://github.com/${{ github.repository }}.git refs/heads/main | cut -f1)
+          test "${#BASE}" = 40
+          echo "ROM_BASE_MAIN=$BASE" >> "$GITHUB_ENV"
+
+      - name: Verify ROM 10 source preparation guards
+        run: python3 -B src/scripts/test_rom10_preparation.py
+
       - name: Every app is its newest release (scripts/apps.json against Shomer-TCL/releases and the app repos)
         env:
           TOKEN: ${{ secrets.ROM_TOKEN }}
-        run: python3 src/scripts/check_pins.py
+        run: |
+          python3 src/scripts/check_pins.py
+          python3 src/scripts/reconcile_pins.py --check
 
       - name: Build number (next after the existing v2-build-N releases)
         env:
           GH_TOKEN: ${{ github.token }}
+          EXPECTED_BUILD: ${{ inputs.expected_build }}
         run: |
           N=$(python3 - <<'PY'
           import json, os, re, urllib.request
@@ -53,6 +75,7 @@ jobs:
           PY
           )
           [ -n "$N" ] || { echo "::error::could not work out the build number"; exit 1; }
+          [ "$N" = "$EXPECTED_BUILD" ] || { echo "::error::next ROM build is $N, not requested $EXPECTED_BUILD"; exit 1; }
           echo "BUILD_N=$N" >> $GITHUB_ENV
           echo "This is build $N (tag v2-build-$N)" | tee -a $GITHUB_STEP_SUMMARY
 
@@ -94,6 +117,8 @@ jobs:
           if tbd: sys.exit('::error::scripts/apps.json: fill in tag, asset, size and sha256 for ' + ', '.join(tbd))
           for a in apps:
               subprocess.run(['python3', 'scripts/fetch.py', a['repo'], a['tag'], a['asset'], os.path.join(os.environ['W'], 'apks', a['asset'])], check=True)
+          cover = json.load(open('scripts/cover-firmware.json'))
+          subprocess.run(['python3', 'scripts/fetch.py', cover['repo'], cover['tag'], cover['asset'], os.path.join(os.environ['W'], 'cover-services.jar')], check=True)
           PY
 
       - name: Build ShomerSetup and the defaults overlay
@@ -103,7 +128,7 @@ jobs:
         run: sudo -E env "PATH=$PATH" META="$W/meta" python3 src/scripts/build.py extract
 
       - name: Remove, replace and add apps; permissions; boot and power-off animation; mac_permissions; otacerts
-        run: sudo -E env "PATH=$PATH" APKS="$W/apks" SMALL="$W/small" BOOTANIM="$W/bootanimation.zip" python3 src/scripts/build.py edit
+        run: sudo -E env "PATH=$PATH" APKS="$W/apks" SMALL="$W/small" BOOTANIM="$W/bootanimation.zip" COVER_FIRMWARE="$W/cover-services.jar" python3 src/scripts/build.py edit
 
       - name: Re-sign every APK with the production key
         env:
@@ -128,23 +153,6 @@ jobs:
           sudo chown -R $(id -u):$(id -g) "$W" "$OUT"
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" BUILD_DATE="$(date -u +%Y-%m-%dT%H:%MZ)" python3 src/scripts/build.py docs
           ls -l "$OUT"
-
-      - name: Commit to main (one fresh commit)
-        env:
-          TOKEN: ${{ secrets.ROM_TOKEN }}
-        run: |
-          set -e
-          R=$W/commit; rm -rf $R; mkdir -p $R
-          (cd src && git ls-files -z | grep -zv -e '^super\.gz\.part-' -e '^vbmeta\.img$' -e '^SHA256SUMS$' -e '^BUILD\.md$' | xargs -0 cp --parents -t $R)
-          cp "$OUT"/super.gz.part-* "$OUT"/vbmeta.img "$OUT"/SHA256SUMS "$OUT"/BUILD.md $R/
-          cd $R
-          git init -q -b main
-          git config user.name "Roger Briggs"; git config user.email "roger.briggs@fromassistant.com"
-          git add -A
-          git commit -q -m "Shomer v2 ROM build $BUILD_N" -m "From stock T408DL KEKA super. Run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          git -c http.postBuffer=1048576000 push -q --force "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" main
-          echo "SHA=$(git rev-parse HEAD)" >> $GITHUB_ENV
-          git rev-parse HEAD
 
       - name: Release files (super.raw.gz, SHA256SUMS) and verify them
         run: |
@@ -172,7 +180,46 @@ jobs:
           [ "$(ls $T | tr '\n' ' ')" = "SHA256SUMS super.raw.gz " ] || { echo "::error::unexpected release files: $(ls $T)"; exit 1; }
           echo "super.raw.gz $(stat -c %s $T/super.raw.gz) bytes, gunzip -t OK, unpacks to $RAW_BYTES bytes, SHA-256 OK" | tee -a $GITHUB_STEP_SUMMARY
 
+      - name: Retain verified candidate (no main update or release)
+        if: ${{ !inputs.publish }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: shomer-rom-candidate-${{ github.sha }}
+          path: |
+            ${{ env.W }}/rel/super.raw.gz
+            ${{ env.W }}/rel/SHA256SUMS
+            ${{ env.OUT }}/vbmeta.img
+            ${{ env.OUT }}/BUILD.md
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Recheck latest releases before publication
+        if: ${{ inputs.publish }}
+        env:
+          TOKEN: ${{ secrets.ROM_TOKEN }}
+        run: python3 src/scripts/reconcile_pins.py --check
+
+      - name: Commit to main (one fresh commit)
+        if: ${{ inputs.publish }}
+        env:
+          TOKEN: ${{ secrets.ROM_TOKEN }}
+        run: |
+          set -e
+          R=$W/commit; rm -rf $R; mkdir -p $R
+          (cd src && git ls-files -z | grep -zv -e '^super\.gz\.part-' -e '^vbmeta\.img$' -e '^SHA256SUMS$' -e '^BUILD\.md$' | xargs -0 cp --parents -t $R)
+          cp "$OUT"/super.gz.part-* "$OUT"/vbmeta.img "$OUT"/SHA256SUMS "$OUT"/BUILD.md $R/
+          cd $R
+          git init -q -b main
+          git config user.name "Roger Briggs"; git config user.email "roger.briggs@fromassistant.com"
+          git add -A
+          git commit -q -m "Shomer v2 ROM build $BUILD_N" -m "From stock T408DL KEKA super. Run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          git -c http.postBuffer=1048576000 push -q --force-with-lease="refs/heads/main:$ROM_BASE_MAIN" "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" main
+          echo "SHA=$(git rev-parse HEAD)" >> $GITHUB_ENV
+          git rev-parse HEAD
+
       - name: Release
+        if: ${{ inputs.publish }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

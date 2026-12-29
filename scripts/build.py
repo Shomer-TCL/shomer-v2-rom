@@ -13,6 +13,7 @@ Environment:
   APKS     dir with the downloaded Shomer APKs (names as in apps.json)
   SMALL    dir with ShomerSetup.apk and ShomerDefaults-overlay.apk (unsigned, aligned)
   BOOTANIM path of the approved bootanimation.zip
+  COVER_FIRMWARE path of the pinned KEKA services.jar candidate
   KS / KSPASS  keystore (PKCS#12) and its password file     BT  Android build-tools dir
   DRY=<stock tree root>  test mode: reads a checked-out stock tree, writes nothing, prints actions
 """
@@ -23,6 +24,7 @@ from xml.sax.saxutils import quoteattr
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from apkcert import cert_der
+import cover_firmware as COVER
 
 E = os.environ
 DRY = E.get('DRY')
@@ -404,6 +406,15 @@ def phase_edit():
     todo = [a['pkg'] for a in apps if any(str(a.get(k, 'TBD')) == 'TBD' for k in ('tag', 'asset', 'size', 'sha256'))]
     if todo: die('apps.json: fill in tag, asset, size and sha256 for ' + ', '.join(todo))
 
+    # Verify firmware and compatible app pins before modifying the offline image.
+    cover_pin = COVER.load()
+    cover_file = E.get('COVER_FIRMWARE', '')
+    try:
+        COVER.verify_inputs(cover_pin, host, cover_file)
+        COVER.verify_apps(apps, APKS)
+    except (ValueError, OSError) as e:
+        die(str(e))
+
     # 1. every APK in the image must be the one the list expects (path and package)
     found = all_apks()
     by_path = {x['path']: x for x in lst}
@@ -424,6 +435,13 @@ def phase_edit():
         for m in re.finditer(r'<signer signature="([0-9a-fA-F]+)"><seinfo value="([^"]+)"/></signer>', open(host(mp)).read()):
             seinfo_of_cert.setdefault(m.group(1).lower(), m.group(2))
     st['tcl_certs'] = sorted({v['cert'] for v in stock.values() if v['cert'] and not hashlib.sha256(bytes.fromhex(v['cert'])).hexdigest().startswith(VERIZON_SHA)} | set(seinfo_of_cert))
+
+    # Independent cover brightness: replace the exact stock services.jar
+    # and remove only its obsolete matching preopt files.
+    try:
+        st['cover_brightness'] = COVER.apply(cover_pin, host, cover_file, overwrite, rm, getlabel, bool(DRY))
+    except (ValueError, OSError) as e:
+        die(str(e))
 
     # 2. remove
     removed_pkgs = set()
@@ -724,6 +742,9 @@ def phase_docs():
     a('```\ncat super.gz.part-* | gunzip > super.img\nfastboot flash vbmeta vbmeta.img\nfastboot flash super super.img\nfastboot -w\nfastboot reboot\n```\n')
     a('Not yet tested on a phone.\n')
     a('## What changed\n')
+    if st.get('cover_brightness'):
+        c = st['cover_brightness']
+        a('- Independent outer brightness: exact KEKA display-service replacement %s (SHA-256 %s), with only its two stale preopt files removed. Settings and SystemUI are paired; physical verification still required.' % (c['path'], c['sha256']))
     a('- Partition layout is unchanged: system, vendor and product were edited in place (ext4, loop mount) and written back at their stock offsets. Every stock file keeps its owner, mode and SELinux label; new files are root:root, 0644 (dirs 0755), `u:object_r:system_file:s0`.')
     a('- Removed (%d):' % len(st['removed']))
     for p in st['removed']: a('  - `%s`' % p)

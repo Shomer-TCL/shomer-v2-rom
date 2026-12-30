@@ -57,10 +57,10 @@
   {
    "pkg": "com.shomer.contacts",
    "repo": "Shomer-TCL/DumberKit-Contacts",
-   "tag": "v0.1.9",
-   "asset": "shomer-contacts-0.1.9.apk",
-   "size": 4637581,
-   "sha256": "ae55cdbbde304e62d3480324319a09f023fbaa455528c06c700682c1087f116d",
+   "tag": "v0.1.10",
+   "asset": "shomer-contacts-0.1.10.apk",
+   "size": 4653852,
+   "sha256": "c18960f5a23cc788a1780332eaff65cb383b79c555566c66bf461df1fdd439a4",
    "replaces": "/system/priv-app/FPContacts/FPContacts.apk"
   },
   {
@@ -129,10 +129,10 @@
   {
    "pkg": "com.shomer.phone",
    "repo": "Shomer-TCL/DumberKit-Phone",
-   "tag": "v0.1.14",
-   "asset": "shomer-phone-0.1.14.apk",
-   "size": 6987531,
-   "sha256": "f8b06d0e514f11f806e184f4b45a3f29c10ad48375c64a2140d5eae05ddae61f",
+   "tag": "v0.1.15",
+   "asset": "shomer-phone-0.1.15.apk",
+   "size": 6987419,
+   "sha256": "7e3d45c12c8fc3357c1d68bab2a61f40e9143b45f734dd82a84eb6f4d681eefc",
    "replaces": "/system/priv-app/GcsDialer/GcsDialer.apk"
   },
   {

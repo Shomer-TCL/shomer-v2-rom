@@ -66,10 +66,10 @@
   {
    "pkg": "com.shomer.files",
    "repo": "Shomer-TCL/MaterialFiles",
-   "tag": "v0.1.5",
-   "asset": "shomer-files-0.1.5.apk",
+   "tag": "v0.1.6",
+   "asset": "shomer-files-0.1.6.apk",
    "size": 10908375,
-   "sha256": "c247dd5c6f35f5dadfd8a04a2e0297d171d375c977750708a75a6d1b14a6d683",
+   "sha256": "7b35eb4a42af04fd59f551e81664898bc52a645dbd0eb97b50b4d21b8d14b67c",
    "replaces": "/system/app/FileManager/FileManager.apk"
   },
   {

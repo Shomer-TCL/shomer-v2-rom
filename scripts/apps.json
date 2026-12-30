@@ -120,10 +120,10 @@
   {
    "pkg": "com.shomer.notes",
    "repo": "Shomer-TCL/notes",
-   "tag": "v0.1.2",
-   "asset": "notes-0.1.2.apk",
-   "size": 142026,
-   "sha256": "2c8e302d7db420e432119a5af794e47c4e0e951f6d1d953b58924b13b85cd46e",
+   "tag": "v0.1.3",
+   "asset": "notes-0.1.3.apk",
+   "size": 137731,
+   "sha256": "a1c63ad4f583cc5f1ba2d1610ee8915968ecddda4e0c7d78ee24c95e16ba875d",
    "replaces": "/system/app/Note/Note.apk"
   },
   {

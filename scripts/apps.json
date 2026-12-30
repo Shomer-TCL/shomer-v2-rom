@@ -30,10 +30,10 @@
   {
    "pkg": "com.shomer.calendar",
    "repo": "Shomer-TCL/Yiddish-Calendar-for-TCL",
-   "tag": "v0.1.5",
-   "asset": "shomer-calendar-0.1.5.apk",
-   "size": 1599446,
-   "sha256": "63947890329fcd85eea72fa37a3e4d36188bf396e9a854b1e4ebba12b45a5f31",
+   "tag": "v0.1.6",
+   "asset": "shomer-calendar-0.1.6.apk",
+   "size": 1922493,
+   "sha256": "bc9792cfdd574ec38f6a7495a8cabf0f13d338ea624bdac8000adb22eb6665fc",
    "replaces": "/system/app/FPCalendar/FPCalendar.apk"
   },
   {

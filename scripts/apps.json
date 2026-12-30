@@ -111,10 +111,10 @@
   {
    "pkg": "com.shomer.music",
    "repo": "Shomer-TCL/D-PAD-Player",
-   "tag": "android-v0.1.3",
-   "asset": "shomer-music-0.1.3.apk",
-   "size": 8874824,
-   "sha256": "90346cc3a1c983038dff9ebd789e89ee5f488a4a78dbf960469f42e1d878d550",
+   "tag": "android-v0.1.4",
+   "asset": "shomer-music-0.1.4.apk",
+   "size": 8887224,
+   "sha256": "60f6788ff51dfe46011463bd70c6b4a644ee911f7cfda2b510e4bb8a38225652",
    "replaces": "/system/priv-app/TclMusic/TclMusic.apk"
   },
   {

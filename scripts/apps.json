@@ -75,10 +75,10 @@
     {
       "pkg": "com.shomer.gallery",
       "repo": "Shomer-TCL/G9",
-      "tag": "v0.1.5",
-      "asset": "shomer-gallery-0.1.5.apk",
-      "size": 2680108,
-      "sha256": "1630ee89665481ad7a4b6ce54dff77a88926af3ea4a6af04a90265d24b078c25",
+      "tag": "v0.1.6",
+      "asset": "shomer-gallery-0.1.6.apk",
+      "size": 2717171,
+      "sha256": "b86523138074005700a46d2ae4d8bd7bda3db76d5938a00d6bda1e671544ef02",
       "replaces": "/system/app/JrdGallery/JrdGallery.apk"
     },
     {

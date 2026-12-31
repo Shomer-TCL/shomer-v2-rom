@@ -3,10 +3,10 @@
     {
       "pkg": "com.android.systemui",
       "repo": "Shomer-TCL/joy-system-ui",
-      "tag": "v0.1.5",
-      "asset": "JoySystemUI-shomer-0.1.5.apk",
-      "size": 35907978,
-      "sha256": "4ad71861e39b71c6f20fd57cea2c6e1c41337d2058e3434b4af7ad1bdbfbb137",
+      "tag": "v0.1.6",
+      "asset": "JoySystemUI-shomer-0.1.6.apk",
+      "size": 36211281,
+      "sha256": "11d3d40eb81c25dfa96096c0df4a6c77f908fef5a1cc77923214bcc325984e8d",
       "replaces": "/system/priv-app/JoySystemUI/JoySystemUI.apk"
     },
     {

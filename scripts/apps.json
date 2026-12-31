@@ -3,10 +3,10 @@
     {
       "pkg": "com.android.systemui",
       "repo": "Shomer-TCL/joy-system-ui",
-      "tag": "v0.1.6",
-      "asset": "JoySystemUI-shomer-0.1.6.apk",
-      "size": 36211281,
-      "sha256": "11d3d40eb81c25dfa96096c0df4a6c77f908fef5a1cc77923214bcc325984e8d",
+      "tag": "v0.1.7",
+      "asset": "JoySystemUI-shomer-0.1.7.apk",
+      "size": 36215377,
+      "sha256": "09ecaca528d763b1b02d3845be9efee17c60058141d98d601ae53daf8c23b04d",
       "replaces": "/system/priv-app/JoySystemUI/JoySystemUI.apk"
     },
     {
@@ -93,10 +93,10 @@
     {
       "pkg": "com.shomer.launcher",
       "repo": "Shomer-TCL/shomer-launcher",
-      "tag": "v0.1.16",
-      "asset": "shomer-home-0.1.16.apk",
+      "tag": "v0.1.17",
+      "asset": "shomer-home-0.1.17.apk",
       "size": 328613,
-      "sha256": "dfa48c8cc1a827ed6b353dd46583e1e1651adf41ad3283627636313f821ef7fc",
+      "sha256": "e8d3eb4e96d42fb7f0373a5e5f5a23210f58f59d06cd2d0fe183d727701786ca",
       "replaces": "/system/priv-app/Launcher3/Launcher3.apk"
     },
     {

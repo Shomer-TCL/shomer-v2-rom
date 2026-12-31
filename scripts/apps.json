@@ -93,10 +93,10 @@
     {
       "pkg": "com.shomer.launcher",
       "repo": "Shomer-TCL/shomer-launcher",
-      "tag": "v0.1.15",
-      "asset": "shomer-home-0.1.15.apk",
-      "size": 324517,
-      "sha256": "aaace63d13b052cff98329d9baa2ff813737eb5a5d04469d4338f703e0544a53",
+      "tag": "v0.1.16",
+      "asset": "shomer-home-0.1.16.apk",
+      "size": 328613,
+      "sha256": "dfa48c8cc1a827ed6b353dd46583e1e1651adf41ad3283627636313f821ef7fc",
       "replaces": "/system/priv-app/Launcher3/Launcher3.apk"
     },
     {
@@ -147,10 +147,10 @@
     {
       "pkg": "com.shomer.settings",
       "repo": "Shomer-TCL/shomer-settings",
-      "tag": "v0.1.14",
-      "asset": "shomer-settings-0.1.14.apk",
-      "size": 476636,
-      "sha256": "e7692b2c7e9bcef9f4a6291bd9d531f1f677c39265f11cff5ef9d20e319ddac0",
+      "tag": "v0.1.15",
+      "asset": "shomer-settings-0.1.15.apk",
+      "size": 485027,
+      "sha256": "1d4491014078101370a1f302c06b18b796f35904ec22a7a71afee1a1bc1a3ff7",
       "install": "/system/priv-app/ShomerSettings/ShomerSettings.apk"
     },
     {

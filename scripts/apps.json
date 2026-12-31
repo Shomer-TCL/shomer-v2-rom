@@ -93,10 +93,10 @@
   {
    "pkg": "com.shomer.launcher",
    "repo": "Shomer-TCL/shomer-launcher",
-   "tag": "v0.1.12",
-   "asset": "shomer-home-0.1.12.apk",
-   "size": 316126,
-   "sha256": "9885521a097057adb20699aa3c60b39d07288a144a3330ef521fa226ec572b13",
+   "tag": "v0.1.13",
+   "asset": "shomer-home-0.1.13.apk",
+   "size": 324517,
+   "sha256": "68cb743df129bfc874397e5827ab586fbfbec7bef845a99cc983de1082140db0",
    "replaces": "/system/priv-app/Launcher3/Launcher3.apk"
   },
   {
@@ -129,10 +129,10 @@
   {
    "pkg": "com.shomer.phone",
    "repo": "Shomer-TCL/DumberKit-Phone",
-   "tag": "v0.1.17",
-   "asset": "shomer-phone-0.1.17.apk",
-   "size": 6987419,
-   "sha256": "b7899666d5f197403ba733769a79784f9ffcc017c0ce89b46585db42c4fef1eb",
+   "tag": "v0.1.18",
+   "asset": "shomer-phone-0.1.18.apk",
+   "size": 7208802,
+   "sha256": "b8c5123f1021de49c5c753087515d5be89b53506be614ad8d5a0d89230d29dc4",
    "replaces": "/system/priv-app/GcsDialer/GcsDialer.apk"
   },
   {
@@ -164,3 +164,4 @@
   }
  ]
 }
+

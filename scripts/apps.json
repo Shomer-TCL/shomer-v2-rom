@@ -147,10 +147,10 @@
     {
       "pkg": "com.shomer.settings",
       "repo": "Shomer-TCL/shomer-settings",
-      "tag": "v0.1.15",
-      "asset": "shomer-settings-0.1.15.apk",
-      "size": 485027,
-      "sha256": "1d4491014078101370a1f302c06b18b796f35904ec22a7a71afee1a1bc1a3ff7",
+      "tag": "v0.1.16",
+      "asset": "shomer-settings-0.1.16.apk",
+      "size": 489123,
+      "sha256": "b539f5da1c2fadd55efdcac8c8e0c885d6ee0014c609a900436e26d634683542",
       "install": "/system/priv-app/ShomerSettings/ShomerSettings.apk"
     },
     {

@@ -1,167 +1,166 @@
 {
- "apps": [
-  {
-   "pkg": "com.android.systemui",
-   "repo": "Shomer-TCL/joy-system-ui",
-   "tag": "v0.1.5",
-   "asset": "JoySystemUI-shomer-0.1.5.apk",
-   "size": 35907978,
-   "sha256": "4ad71861e39b71c6f20fd57cea2c6e1c41337d2058e3434b4af7ad1bdbfbb137",
-   "replaces": "/system/priv-app/JoySystemUI/JoySystemUI.apk"
-  },
-  {
-   "pkg": "com.shomer.aare",
-   "repo": "Shomer-TCL/AARE",
-   "tag": "v0.1.2",
-   "asset": "aare-0.1.2.apk",
-   "size": 681428,
-   "sha256": "46a9f14525618bb337e0da6246f1a76db42a6467f90f92f7882bb200192ef804",
-   "install": "/system/priv-app/ShomerAARE/ShomerAARE.apk"
-  },
-  {
-   "pkg": "com.shomer.calculator",
-   "repo": "Shomer-TCL/DumberKit-Calculator",
-   "tag": "v0.1.3",
-   "asset": "shomer-calculator-0.1.3.apk",
-   "size": 3265941,
-   "sha256": "2c4edf6523dc2cfa22c0838cf15983b013bb74f0b2516053be3ab764f42c9c25",
-   "replaces": "/system/app/Calculator/Calculator.apk"
-  },
-  {
-   "pkg": "com.shomer.calendar",
-   "repo": "Shomer-TCL/Yiddish-Calendar-for-TCL",
-   "tag": "v0.1.6",
-   "asset": "shomer-calendar-0.1.6.apk",
-   "size": 1922493,
-   "sha256": "bc9792cfdd574ec38f6a7495a8cabf0f13d338ea624bdac8000adb22eb6665fc",
-   "replaces": "/system/app/FPCalendar/FPCalendar.apk"
-  },
-  {
-   "pkg": "com.shomer.camera",
-   "repo": "Shomer-TCL/aperture-blackberry",
-   "tag": "v0.1.3",
-   "asset": "aperture-shomer-0.1.3.apk",
-   "size": 12224345,
-   "sha256": "7cbfc652d87c7a92eb3d1174a62f7037c4479ea4806b2505a56d47f5e4924856",
-   "replaces": "/system/priv-app/TctCamera/TctCamera.apk"
-  },
-  {
-   "pkg": "com.shomer.clock",
-   "repo": "Shomer-TCL/DumberKit-Clock",
-   "tag": "v0.1.4",
-   "asset": "shomer-clock-0.1.4.apk",
-   "size": 5047625,
-   "sha256": "2dfeb93505af0e9fe0919ee81d29d1325983da68556c658d0caba3a85ce1b5bb",
-   "replaces": "/system/app/FPDeskClock/FPDeskClock.apk"
-  },
-  {
-   "pkg": "com.shomer.contacts",
-   "repo": "Shomer-TCL/DumberKit-Contacts",
-   "tag": "v0.1.10",
-   "asset": "shomer-contacts-0.1.10.apk",
-   "size": 4653852,
-   "sha256": "c18960f5a23cc788a1780332eaff65cb383b79c555566c66bf461df1fdd439a4",
-   "replaces": "/system/priv-app/FPContacts/FPContacts.apk"
-  },
-  {
-   "pkg": "com.shomer.files",
-   "repo": "Shomer-TCL/MaterialFiles",
-   "tag": "v0.1.7",
-   "asset": "shomer-files-0.1.7.apk",
-   "size": 10912616,
-   "sha256": "9c00968326071eb9999a6028db6570166c02be4dcfc48830c0e548996c71cc44",
-   "replaces": "/system/app/FileManager/FileManager.apk"
-  },
-  {
-   "pkg": "com.shomer.gallery",
-   "repo": "Shomer-TCL/G9",
-   "tag": "v0.1.5",
-   "asset": "shomer-gallery-0.1.5.apk",
-   "size": 2680108,
-   "sha256": "1630ee89665481ad7a4b6ce54dff77a88926af3ea4a6af04a90265d24b078c25",
-   "replaces": "/system/app/JrdGallery/JrdGallery.apk"
-  },
-  {
-   "pkg": "com.shomer.keyboard",
-   "repo": "Shomer-TCL/TT9-dictate",
-   "tag": "v0.1.6",
-   "asset": "shomer-keyboard-0.1.6.apk",
-   "size": 30280083,
-   "sha256": "3d77f500049cb36fc1d31548e52c738e8f264cf4017e29518b7349526d4afd23",
-   "replaces": "/system/app/KikaIME_TF/KikaIME_TF.apk"
-  },
-  {
-   "pkg": "com.shomer.launcher",
-   "repo": "Shomer-TCL/shomer-launcher",
-   "tag": "v0.1.13",
-   "asset": "shomer-home-0.1.13.apk",
-   "size": 324517,
-   "sha256": "68cb743df129bfc874397e5827ab586fbfbec7bef845a99cc983de1082140db0",
-   "replaces": "/system/priv-app/Launcher3/Launcher3.apk"
-  },
-  {
-   "pkg": "com.shomer.messages",
-   "repo": "Shomer-TCL/flip-messages",
-   "tag": "v0.2.3",
-   "asset": "shomer-messages-0.2.3.apk",
-   "size": 8403518,
-   "sha256": "62317b10ee0f510a69471286c02cd2afe6915921a1b84787a228b2989624f69a",
-   "replaces": "/system/priv-app/FPMessaging/FPMessaging.apk"
-  },
-  {
-   "pkg": "com.shomer.music",
-   "repo": "Shomer-TCL/D-PAD-Player",
-   "tag": "android-v0.1.4",
-   "asset": "shomer-music-0.1.4.apk",
-   "size": 8887224,
-   "sha256": "60f6788ff51dfe46011463bd70c6b4a644ee911f7cfda2b510e4bb8a38225652",
-   "replaces": "/system/priv-app/TclMusic/TclMusic.apk"
-  },
-  {
-   "pkg": "com.shomer.notes",
-   "repo": "Shomer-TCL/notes",
-   "tag": "v0.1.3",
-   "asset": "notes-0.1.3.apk",
-   "size": 137731,
-   "sha256": "a1c63ad4f583cc5f1ba2d1610ee8915968ecddda4e0c7d78ee24c95e16ba875d",
-   "replaces": "/system/app/Note/Note.apk"
-  },
-  {
-   "pkg": "com.shomer.phone",
-   "repo": "Shomer-TCL/DumberKit-Phone",
-   "tag": "v0.1.18",
-   "asset": "shomer-phone-0.1.18.apk",
-   "size": 7208802,
-   "sha256": "b8c5123f1021de49c5c753087515d5be89b53506be614ad8d5a0d89230d29dc4",
-   "replaces": "/system/priv-app/GcsDialer/GcsDialer.apk"
-  },
-  {
-   "pkg": "com.shomer.recorder",
-   "repo": "Shomer-TCL/AudioRecorder",
-   "tag": "v0.1.2",
-   "asset": "shomer-recorder-0.1.2.apk",
-   "size": 4409664,
-   "sha256": "f296c719375271fae60b1796dfbdbdee61e465b7fb31c7df37ed3c1710ef1b6a",
-   "replaces": "/system/priv-app/TctSoundRecorder/TctSoundRecorder.apk"
-  },
-  {
-   "pkg": "com.shomer.settings",
-   "repo": "Shomer-TCL/shomer-settings",
-   "tag": "v0.1.14",
-   "asset": "shomer-settings-0.1.14.apk",
-   "size": 476636,
-   "sha256": "e7692b2c7e9bcef9f4a6291bd9d531f1f677c39265f11cff5ef9d20e319ddac0",
-   "install": "/system/priv-app/ShomerSettings/ShomerSettings.apk"
-  },
-  {
-   "pkg": "com.shomer.store",
-   "repo": "Shomer-TCL/shomer-store",
-   "tag": "v0.1.10",
-   "asset": "shomer-store-0.1.10.apk",
-   "size": 6317678,
-   "sha256": "a45a455f18250569c1f8c04ff601b78549c6e0209b8626f4aec6bc908509d41c",
-   "install": "/system/priv-app/ShomerStore/ShomerStore.apk"
-  }
- ]
+  "apps": [
+    {
+      "pkg": "com.android.systemui",
+      "repo": "Shomer-TCL/joy-system-ui",
+      "tag": "v0.1.5",
+      "asset": "JoySystemUI-shomer-0.1.5.apk",
+      "size": 35907978,
+      "sha256": "4ad71861e39b71c6f20fd57cea2c6e1c41337d2058e3434b4af7ad1bdbfbb137",
+      "replaces": "/system/priv-app/JoySystemUI/JoySystemUI.apk"
+    },
+    {
+      "pkg": "com.shomer.aare",
+      "repo": "Shomer-TCL/AARE",
+      "tag": "v0.1.2",
+      "asset": "aare-0.1.2.apk",
+      "size": 681428,
+      "sha256": "46a9f14525618bb337e0da6246f1a76db42a6467f90f92f7882bb200192ef804",
+      "install": "/system/priv-app/ShomerAARE/ShomerAARE.apk"
+    },
+    {
+      "pkg": "com.shomer.calculator",
+      "repo": "Shomer-TCL/DumberKit-Calculator",
+      "tag": "v0.1.3",
+      "asset": "shomer-calculator-0.1.3.apk",
+      "size": 3265941,
+      "sha256": "2c4edf6523dc2cfa22c0838cf15983b013bb74f0b2516053be3ab764f42c9c25",
+      "replaces": "/system/app/Calculator/Calculator.apk"
+    },
+    {
+      "pkg": "com.shomer.calendar",
+      "repo": "Shomer-TCL/Yiddish-Calendar-for-TCL",
+      "tag": "v0.1.6",
+      "asset": "shomer-calendar-0.1.6.apk",
+      "size": 1922493,
+      "sha256": "bc9792cfdd574ec38f6a7495a8cabf0f13d338ea624bdac8000adb22eb6665fc",
+      "replaces": "/system/app/FPCalendar/FPCalendar.apk"
+    },
+    {
+      "pkg": "com.shomer.camera",
+      "repo": "Shomer-TCL/aperture-blackberry",
+      "tag": "v0.1.3",
+      "asset": "aperture-shomer-0.1.3.apk",
+      "size": 12224345,
+      "sha256": "7cbfc652d87c7a92eb3d1174a62f7037c4479ea4806b2505a56d47f5e4924856",
+      "replaces": "/system/priv-app/TctCamera/TctCamera.apk"
+    },
+    {
+      "pkg": "com.shomer.clock",
+      "repo": "Shomer-TCL/DumberKit-Clock",
+      "tag": "v0.1.4",
+      "asset": "shomer-clock-0.1.4.apk",
+      "size": 5047625,
+      "sha256": "2dfeb93505af0e9fe0919ee81d29d1325983da68556c658d0caba3a85ce1b5bb",
+      "replaces": "/system/app/FPDeskClock/FPDeskClock.apk"
+    },
+    {
+      "pkg": "com.shomer.contacts",
+      "repo": "Shomer-TCL/DumberKit-Contacts",
+      "tag": "v0.1.10",
+      "asset": "shomer-contacts-0.1.10.apk",
+      "size": 4653852,
+      "sha256": "c18960f5a23cc788a1780332eaff65cb383b79c555566c66bf461df1fdd439a4",
+      "replaces": "/system/priv-app/FPContacts/FPContacts.apk"
+    },
+    {
+      "pkg": "com.shomer.files",
+      "repo": "Shomer-TCL/MaterialFiles",
+      "tag": "v0.1.7",
+      "asset": "shomer-files-0.1.7.apk",
+      "size": 10912616,
+      "sha256": "9c00968326071eb9999a6028db6570166c02be4dcfc48830c0e548996c71cc44",
+      "replaces": "/system/app/FileManager/FileManager.apk"
+    },
+    {
+      "pkg": "com.shomer.gallery",
+      "repo": "Shomer-TCL/G9",
+      "tag": "v0.1.5",
+      "asset": "shomer-gallery-0.1.5.apk",
+      "size": 2680108,
+      "sha256": "1630ee89665481ad7a4b6ce54dff77a88926af3ea4a6af04a90265d24b078c25",
+      "replaces": "/system/app/JrdGallery/JrdGallery.apk"
+    },
+    {
+      "pkg": "com.shomer.keyboard",
+      "repo": "Shomer-TCL/TT9-dictate",
+      "tag": "v0.1.6",
+      "asset": "shomer-keyboard-0.1.6.apk",
+      "size": 30280083,
+      "sha256": "3d77f500049cb36fc1d31548e52c738e8f264cf4017e29518b7349526d4afd23",
+      "replaces": "/system/app/KikaIME_TF/KikaIME_TF.apk"
+    },
+    {
+      "pkg": "com.shomer.launcher",
+      "repo": "Shomer-TCL/shomer-launcher",
+      "tag": "v0.1.13",
+      "asset": "shomer-home-0.1.13.apk",
+      "size": 324517,
+      "sha256": "68cb743df129bfc874397e5827ab586fbfbec7bef845a99cc983de1082140db0",
+      "replaces": "/system/priv-app/Launcher3/Launcher3.apk"
+    },
+    {
+      "pkg": "com.shomer.messages",
+      "repo": "Shomer-TCL/flip-messages",
+      "tag": "v0.2.3",
+      "asset": "shomer-messages-0.2.3.apk",
+      "size": 8403518,
+      "sha256": "62317b10ee0f510a69471286c02cd2afe6915921a1b84787a228b2989624f69a",
+      "replaces": "/system/priv-app/FPMessaging/FPMessaging.apk"
+    },
+    {
+      "pkg": "com.shomer.music",
+      "repo": "Shomer-TCL/D-PAD-Player",
+      "tag": "android-v0.1.4",
+      "asset": "shomer-music-0.1.4.apk",
+      "size": 8887224,
+      "sha256": "60f6788ff51dfe46011463bd70c6b4a644ee911f7cfda2b510e4bb8a38225652",
+      "replaces": "/system/priv-app/TclMusic/TclMusic.apk"
+    },
+    {
+      "pkg": "com.shomer.notes",
+      "repo": "Shomer-TCL/notes",
+      "tag": "v0.1.3",
+      "asset": "notes-0.1.3.apk",
+      "size": 137731,
+      "sha256": "a1c63ad4f583cc5f1ba2d1610ee8915968ecddda4e0c7d78ee24c95e16ba875d",
+      "replaces": "/system/app/Note/Note.apk"
+    },
+    {
+      "pkg": "com.shomer.phone",
+      "repo": "Shomer-TCL/DumberKit-Phone",
+      "tag": "v0.1.19",
+      "asset": "shomer-phone-0.1.19.apk",
+      "size": 7208802,
+      "sha256": "d466ad822a2a6855877154137f2bedb3cae0770a6d216a61eb8fafb1a0b320d9",
+      "replaces": "/system/priv-app/GcsDialer/GcsDialer.apk"
+    },
+    {
+      "pkg": "com.shomer.recorder",
+      "repo": "Shomer-TCL/AudioRecorder",
+      "tag": "v0.1.2",
+      "asset": "shomer-recorder-0.1.2.apk",
+      "size": 4409664,
+      "sha256": "f296c719375271fae60b1796dfbdbdee61e465b7fb31c7df37ed3c1710ef1b6a",
+      "replaces": "/system/priv-app/TctSoundRecorder/TctSoundRecorder.apk"
+    },
+    {
+      "pkg": "com.shomer.settings",
+      "repo": "Shomer-TCL/shomer-settings",
+      "tag": "v0.1.14",
+      "asset": "shomer-settings-0.1.14.apk",
+      "size": 476636,
+      "sha256": "e7692b2c7e9bcef9f4a6291bd9d531f1f677c39265f11cff5ef9d20e319ddac0",
+      "install": "/system/priv-app/ShomerSettings/ShomerSettings.apk"
+    },
+    {
+      "pkg": "com.shomer.store",
+      "repo": "Shomer-TCL/shomer-store",
+      "tag": "v0.1.10",
+      "asset": "shomer-store-0.1.10.apk",
+      "size": 6317678,
+      "sha256": "a45a455f18250569c1f8c04ff601b78549c6e0209b8626f4aec6bc908509d41c",
+      "install": "/system/priv-app/ShomerStore/ShomerStore.apk"
+    }
+  ]
 }
-

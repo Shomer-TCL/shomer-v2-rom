@@ -93,10 +93,10 @@
     {
       "pkg": "com.shomer.launcher",
       "repo": "Shomer-TCL/shomer-launcher",
-      "tag": "v0.1.13",
-      "asset": "shomer-home-0.1.13.apk",
+      "tag": "v0.1.14",
+      "asset": "shomer-home-0.1.14.apk",
       "size": 324517,
-      "sha256": "68cb743df129bfc874397e5827ab586fbfbec7bef845a99cc983de1082140db0",
+      "sha256": "b6733a7ce4102698b60a6562b0a0e035138d97d86153195e15ce3a728cc7e97f",
       "replaces": "/system/priv-app/Launcher3/Launcher3.apk"
     },
     {

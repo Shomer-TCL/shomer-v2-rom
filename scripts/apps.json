@@ -156,10 +156,10 @@
     {
       "pkg": "com.shomer.store",
       "repo": "Shomer-TCL/shomer-store",
-      "tag": "v0.1.10",
-      "asset": "shomer-store-0.1.10.apk",
-      "size": 6317678,
-      "sha256": "a45a455f18250569c1f8c04ff601b78549c6e0209b8626f4aec6bc908509d41c",
+      "tag": "v0.1.11",
+      "asset": "shomer-store-0.1.11.apk",
+      "size": 6362933,
+      "sha256": "3ae407e172ac5614ea139faeac43f5fc137d6855e9ed6bd1617230c82469cee1",
       "install": "/system/priv-app/ShomerStore/ShomerStore.apk"
     }
   ]
